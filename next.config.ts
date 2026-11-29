@@ -1,7 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  async redirects() {
+    return [
+      { source: "/login", destination: "/console/login", permanent: true },
+      { source: "/dashboard", destination: "/console", permanent: true }
+    ];
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
