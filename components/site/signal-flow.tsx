@@ -4,24 +4,24 @@ import { useEffect, useRef, useState } from "react";
 
 const steps = [
   {
-    title: "Observe",
-    signal: "Feed → Agent",
-    body: "The Chrome extension reads the logged-in feed on LinkedIn, X, or Facebook and builds a stable post identity from the platform ID plus normalized author and text."
+    title: "Notice",
+    signal: "Feed → Signal",
+    body: "The extension reads the logged-in feed and surfaces one post worth a second look. Nothing is collected for later browsing."
   },
   {
     title: "Decide",
-    signal: "Post → Relay",
-    body: "A decision request goes to the local Node relay. The relay calls the configured model endpoint and returns one contract: COMMENT, LIKE with a reaction, or SKIP."
+    signal: "Signal → Choice",
+    body: "A private helper returns one bounded choice: comment, like, or skip. There is no open-ended generation loop."
   },
   {
     title: "Guard",
-    signal: "Decision → Policy",
-    body: "Atomic claims, per-account history, counts, pauses, and breaks are checked before anything is submitted. Ads, repeated posts, low-score posts, and controversial topics are skipped."
+    signal: "Choice → Limits",
+    body: "Counts, pauses, breaks, one-action claims, and topic skips are checked before anything can happen."
   },
   {
     title: "Act",
-    signal: "Policy → Platform",
-    body: "Auto mode submits the allowed action. Review mode leaves the comment in the editor and skips likes, so the final post remains a human decision."
+    signal: "Limits → Platform",
+    body: "Auto mode submits allowed actions. Review mode leaves the comment in the editor so you make the final call."
   }
 ];
 
@@ -57,9 +57,9 @@ export function SignalFlow() {
 
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
-      <div className="site-flow-rail" aria-label="Signal flow progress">
-        <p className="retro-muted mb-6">Flow // {String(active + 1).padStart(2, "0")}</p>
-        <ol className="grid gap-6">
+      <div className="site-flow-rail" aria-label="Decision flow progress">
+        <p className="site-eyebrow">Flow // {String(active + 1).padStart(2, "0")}</p>
+        <ol className="mt-6 grid gap-6">
           {steps.map((step, index) => {
             const state = index === active ? "active" : index < active ? "seen" : "idle";
 
@@ -68,9 +68,9 @@ export function SignalFlow() {
                 key={step.title}
                 data-state={state}
                 aria-current={index === active ? "step" : undefined}
-                className={state === "active" ? "border-l-2 border-primary pl-4" : "border-l-2 border-border pl-4"}
+                className={state === "active" ? "border-l-2 border-primary pl-4" : "border-l-2 border-[var(--hairline)] pl-4"}
               >
-                <p className={state === "active" ? "retro-title text-sm text-primary" : "retro-title text-sm text-muted-foreground"}>
+                <p className={state === "active" ? "site-eyebrow" : "font-mono text-[0.66rem] uppercase tracking-[0.18em] text-muted-foreground"}>
                   {String(index + 1).padStart(2, "0")} / {step.title}
                 </p>
                 <p className="mt-1 text-xs text-muted-foreground">{step.signal}</p>
@@ -80,7 +80,7 @@ export function SignalFlow() {
         </ol>
         <div className="site-rule mt-8 pt-6">
           <p className="text-sm leading-6 text-muted-foreground">
-            The Console never receives feed content, generated comments, messages, or local logs.
+            Feed content, drafts, messages, and logs stay on your device.
           </p>
         </div>
       </div>
@@ -97,7 +97,7 @@ export function SignalFlow() {
             className="site-flow-step"
           >
             <p className="site-eyebrow">{step.signal}</p>
-            <h3 className="retro-title mt-3 text-xl">{step.title}</h3>
+            <h3 className="mt-3 font-heading text-xl tracking-[-0.03em]">{step.title}</h3>
             <p className="mt-4 text-sm leading-7 text-muted-foreground">{step.body}</p>
           </li>
         ))}

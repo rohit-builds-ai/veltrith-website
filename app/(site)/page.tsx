@@ -1,286 +1,362 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Check, Fingerprint, GitBranch, Layers3, LockKeyhole, Radio, ShieldCheck, Workflow } from "lucide-react";
+import { ArrowRight, ArrowUpRight, LockKeyhole } from "lucide-react";
+import { MagneticLink, Reveal, VelocityMarquee } from "@/components/site/motion";
+import { AmbientAurora } from "@/components/site/ambient-aurora";
+import { BrandMark } from "@/components/site/brand-mark";
+import { FeedShowcasePair } from "@/components/site/feed-mock";
+import { MarketingHero } from "@/components/site/hero-laptop";
+import { SiteVideo } from "@/components/site/site-video";
 import { FaqList, LinkButton } from "@/components/site/page-hero";
-import { SignalFlow } from "@/components/site/signal-flow";
-import { pageMetadata } from "@/lib/site";
+import { extensionInstallUrl, pageMetadata } from "@/lib/site";
+import SpotlightCard from "@/components/SpotlightCard";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Presence with intent",
+  title: "Veltrith: One reply. Then back to work.",
   description:
-    "Veltrith turns LinkedIn and X activity into a clear signal, then routes the right response through one calm console.",
-  path: "/"
+    "One reply. Then back to work. Veltrith reads the LinkedIn or X post in front of you, drafts a reply in your voice, and drops it into the comment box. You edit it and press send.",
+  path: "/",
 });
 
-const facts = [
-  { value: "03", label: "Product parts" },
-  { value: "02", label: "Capture networks" },
-  { value: "02", label: "Operating modes" },
-  { value: "01", label: "Claim guard" }
-];
-
-const parts = [
+const steps = [
   {
-    icon: Radio,
-    name: "Veltrith Agent",
-    role: "The Chrome extension",
-    copy: "Runs on LinkedIn, X, and Facebook. Reads the logged-in feed, builds a stable post identity, and keeps a local audit trail."
+    number: "01",
+    eyebrow: "Open",
+    title: "Open the post you're already reading.",
+    copy: "On LinkedIn or X, find the post you want to reply to and click the Veltrith icon in your browser bar.",
+    color: "rgba(109, 40, 217, 0.22)",
   },
   {
-    icon: Workflow,
-    name: "Veltrith Relay",
-    role: "The local decision service",
-    copy: "Accepts a post, calls the configured model endpoint, sanitizes the result, and returns COMMENT, LIKE, or SKIP."
+    number: "02",
+    eyebrow: "Read",
+    title: "Veltrith reads that post.",
+    copy: "It pays attention to what's actually there — the subject, the tone, the way the person writes — so the reply belongs in that conversation.",
+    color: "rgba(37, 99, 235, 0.22)",
   },
   {
-    icon: Layers3,
-    name: "Veltrith Console",
-    role: "The profile signal view",
-    copy: "Shows captured LinkedIn and X profile details in a private, paginated, authenticated table backed by Neon Postgres."
-  }
-];
-
-const boundaries = [
-  ["LinkedIn / X profile details", "Yes, on a run", "Stored in Neon Postgres"],
-  ["Facebook profile details", "No", "Never captured or sent"],
-  ["Feed posts and activity", "No", "Stay local to the agent and relay path"],
-  ["Generated comments and messages", "No", "Stay in local audit records"],
-  ["Log lines and markdown logs", "No", "Stay on local disk"]
+    number: "03",
+    eyebrow: "Draft",
+    title: "A reply in your voice appears.",
+    copy: "The popup shows a short, specific draft. Pick Warm, Sharp, or Short, then click Insert reply to drop it into the comment box.",
+    color: "rgba(15, 118, 110, 0.22)",
+  },
+  {
+    number: "04",
+    eyebrow: "Send",
+    title: "You edit it. You send it.",
+    copy: "The words are in the comment box, not in the feed. Make them yours, press send, and get back to what you were doing.",
+    color: "rgba(180, 83, 9, 0.22)",
+  },
 ];
 
 const faqs = [
   {
-    question: "Does Veltrith post automatically?",
+    question: "What does Veltrith actually do?",
     answer:
-      "Auto mode submits allowed comments and likes. Review mode leaves comments in the editor for you to post and does not auto-like. Mode is set in the extension popup."
+      "You open a LinkedIn or X post and click the extension icon. Veltrith reads that post, drafts a reply in your voice, and puts the words in the comment box. You edit them and press send.",
   },
   {
-    question: "What reaches the Console?",
+    question: "Will it post anything for me?",
     answer:
-      "Starting a run on LinkedIn or X sends that platform's profile details to the configured Veltrith Console. Facebook does not capture or send a profile. Activity, posts, comments, messages, and log lines are not sent to the Console."
+      "No. Veltrith writes and inserts the draft. The send button stays with you — nothing reaches the feed until you press it.",
   },
   {
-    question: "How are duplicate actions prevented?",
+    question: "Where does it work?",
     answer:
-      "Each post receives an atomic claim before action. Post identity uses both the platform post ID and a content signature made from author and normalized text, so a DOM change or ID format change does not create a second action."
+      "On LinkedIn and X, in the browser tab you already have open. Facebook is read-only, so no replies are posted there.",
   },
   {
-    question: "Is there a hosted service or pricing?",
+    question: "How does it sound like me?",
     answer:
-      "This repository documents a local-first deployment: a Chrome extension, a local Node relay, and a Next.js Console. No hosted service, public inbox, or pricing is claimed here."
-  }
+      "It writes from the post in front of you: the subject, the tone, and how the person phrased it. Choose Warm, Sharp, or Short in the popup, then change any word before you send.",
+  },
+  {
+    question: "Does it wander the feed looking for posts?",
+    answer:
+      "No. You point it at a post. It drafts one reply for that post and stops there — you stay in control of what gets a comment.",
+  },
+  {
+    question: "What stays on my device?",
+    answer:
+      "Feed posts, generated replies, drafts, messages, local history, and logs stay on your device. When you start on LinkedIn or X, that platform's profile details are saved in your private Veltrith space. Facebook profile details are never captured.",
+  },
+  {
+    question: "How do I get started?",
+    answer:
+      "Add the extension to Chrome, open a LinkedIn or X post, and click the Veltrith icon in your browser bar. The draft appears in a small popup, ready for you to insert.",
+  },
 ];
 
 export default function HomePage() {
   return (
     <>
-      <section className="site-shell grid gap-12 pb-10 pt-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:pt-24">
-        <div>
-          <p className="site-kicker">Veltrith // presence layer</p>
-          <h1 className="site-title">Presence with intent.</h1>
-          <p className="site-subtitle">
-            Veltrith turns LinkedIn and X activity into a clear signal, then routes the right response through one calm console.
+      <MarketingHero />
+
+      <VelocityMarquee text="One reply. Then back to work.  ·  Your voice, your send button  ·  " />
+
+      <section className="site-shell site-section" aria-labelledby="surface-title">
+        <div className="mb-12 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <p className="site-kicker">The surface</p>
+            <h2
+              id="surface-title"
+              className="max-w-3xl font-heading text-4xl leading-[1.05] tracking-[-0.035em] sm:text-5xl"
+            >
+              It shows up where you already write.
+            </h2>
+          </div>
+          <p className="max-w-md text-sm leading-7 text-muted-foreground">
+            The reply is waiting in the comment box on LinkedIn or X — in your
+            voice, ready for your edits. These are illustrative mocks, not
+            screenshots of a live feed.
           </p>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <LinkButton href="/product">Explore the system</LinkButton>
-            <LinkButton href="/how-it-works" secondary>
-              See how it works
-            </LinkButton>
-          </div>
-          <div className="site-rule mt-10 grid grid-cols-2 gap-6 pt-6 sm:grid-cols-4">
-            {facts.map((fact) => (
-              <div key={fact.label}>
-                <p className="retro-title text-2xl text-primary">{fact.value}</p>
-                <p className="retro-muted mt-1 text-[0.6rem]">{fact.label}</p>
-              </div>
-            ))}
-          </div>
         </div>
+        <FeedShowcasePair />
+      </section>
 
-        <div className="site-panel relative overflow-hidden">
-          <div className="mb-6 flex items-center justify-between gap-4">
-            <div>
-              <p className="site-eyebrow">Signal intake</p>
-              <p className="retro-title mt-2 text-lg">Operate the feed, not the other way around</p>
-            </div>
-            <span className="site-marker">local-first</span>
+      <section
+        id="demo"
+        className="site-shell site-section border-y border-[var(--hairline)]"
+        aria-labelledby="demo-title"
+      >
+        <div className="mb-12 grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+          <div>
+            <p className="site-kicker">See it in motion</p>
+            <h2
+              id="demo-title"
+              className="max-w-3xl font-heading text-4xl leading-[1.05] tracking-[-0.035em] sm:text-5xl"
+            >
+              From a post you care about to a reply you send.
+            </h2>
           </div>
-          <div className="site-graphic" aria-label="Signal V diagram">
-            <span className="site-v" aria-hidden="true">
-              V
-            </span>
-            <span className="site-pulse left-[24%] top-[28%]" aria-hidden="true" />
-            <span className="site-pulse right-[24%] top-[28%]" aria-hidden="true" />
-            <span className="site-marker absolute bottom-4 left-4">LinkedIn + X</span>
-            <span className="site-marker absolute right-4 top-4">Review / Auto</span>
-          </div>
-          <div className="mt-6 grid gap-3 text-sm">
-            <div className="flex items-center justify-between gap-4 border-b border-border pb-3">
-              <span className="text-muted-foreground">Input</span>
-              <span className="text-right">Logged-in feed</span>
-            </div>
-            <div className="flex items-center justify-between gap-4 border-b border-border pb-3">
-              <span className="text-muted-foreground">Decision</span>
-              <span className="text-right">COMMENT / LIKE / SKIP</span>
-            </div>
-            <div className="flex items-center justify-between gap-4">
-              <span className="text-muted-foreground">Console payload</span>
-              <span className="text-right text-primary">Profile details only</span>
-            </div>
-          </div>
+          <SiteVideo />
+        </div>
+        <div className="site-spotlight-grid">
+          {steps.map((step) => (
+            <Reveal key={step.number}>
+              <SpotlightCard
+                className="flex h-full flex-col rounded-2xl p-6"
+                spotlightColor={step.color}
+                intensity={0.7}
+                spotlightSize={260}
+                theme="light"
+              >
+                <p className="site-eyebrow">
+                  {step.number} / {step.eyebrow}
+                </p>
+                <h3 className="mt-6 font-heading text-2xl leading-tight tracking-[-0.03em]">
+                  {step.title}
+                </h3>
+                <p className="mt-4 text-sm leading-7 text-muted-foreground">
+                  {step.copy}
+                </p>
+              </SpotlightCard>
+            </Reveal>
+          ))}
         </div>
       </section>
 
-      <section className="site-shell site-section" aria-labelledby="problem-title">
-        <p className="site-kicker">The problem</p>
-        <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
-          <h2 id="problem-title" className="retro-title text-3xl sm:text-4xl">
-            Feeds are loud. Intent should not be.
-          </h2>
-          <div className="grid gap-6 text-sm leading-7 text-muted-foreground">
-            <p>
-              Social feeds reward constant motion, but useful presence is selective. Veltrith separates observation from action: the agent sees the feed, the relay makes one bounded decision, and policy checks decide whether anything happens at all.
-            </p>
-            <p>
-              The result is not more activity. It is a smaller, explainable set of actions with a durable record of why a post was engaged, skipped, or left in review.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="site-shell site-section border-y border-border" aria-labelledby="parts-title">
-        <p className="site-kicker">Architecture</p>
-        <h2 id="parts-title" className="retro-title text-3xl sm:text-4xl">
-          Three parts, each with one job.
-        </h2>
-        <div className="site-grid mt-10">
-          {parts.map((part, index) => {
-            const Icon = part.icon;
-            return (
-              <article key={part.name} className="site-card">
-                <div className="flex items-start justify-between gap-4">
-                  <Icon className="size-6 text-primary" aria-hidden="true" />
-                  <span className="retro-muted text-[0.6rem]">0{index + 1}</span>
-                </div>
-                <h3 className="retro-title mt-8 text-lg">{part.name}</h3>
-                <p className="retro-muted mt-2 text-[0.6rem]">{part.role}</p>
-                <p className="mt-5 text-sm leading-7 text-muted-foreground">{part.copy}</p>
-              </article>
-            );
-          })}
-        </div>
-      </section>
-
-      <section className="site-shell site-section" aria-labelledby="flow-title">
-        <p className="site-kicker">Operating loop</p>
-        <h2 id="flow-title" className="retro-title max-w-3xl text-3xl sm:text-4xl">
-          One post, four deliberate steps.
-        </h2>
-        <p className="site-subtitle mb-12">
-          The flow is designed around a bounded decision and an atomic claim, not a stream of unconditional actions.
-        </p>
-        <SignalFlow />
-      </section>
-
-      <section className="site-shell site-section border-y border-border" aria-labelledby="controls-title">
-        <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+      <section className="site-shell site-section" aria-labelledby="control-title">
+        <div className="grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:items-start">
           <div>
             <p className="site-kicker">Control</p>
-            <h2 id="controls-title" className="retro-title text-3xl sm:text-4xl">
-              Guardrails are part of the loop.
+            <h2
+              id="control-title"
+              className="font-heading text-4xl leading-[1.05] tracking-[-0.035em] sm:text-5xl"
+            >
+              Your voice. Your send button.
             </h2>
             <p className="site-subtitle">
-              Counts, pauses, breaks, and per-account history limit activity. Ads, low-score posts, controversial topics, and repeated posts are skipped.
+              The popup is the control surface. Pick a tone, read the draft, and
+              decide what reaches the comment box.
             </p>
+            <ul className="mt-8 grid gap-3 text-sm leading-7 text-muted-foreground">
+              <li>One post at a time</li>
+              <li>Three tones: Warm, Sharp, Short</li>
+              <li>Insert or keep the draft in Preview</li>
+              <li>No post leaves the page until you press send</li>
+            </ul>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {[
-              { icon: Fingerprint, title: "Atomic claims", copy: "One reservation per post prevents repeated actions." },
-              { icon: GitBranch, title: "Stable identity", copy: "Post ID plus content signature survives DOM changes." },
-              { icon: ShieldCheck, title: "Review mode", copy: "Draft comments stay in the editor; no automatic likes." },
-              { icon: LockKeyhole, title: "Private console", copy: "Password session, CSRF checks, token-scoped ingest." }
-            ].map((item) => {
-              const Icon = item.icon;
-              return (
-                <div key={item.title} className="site-card">
-                  <Icon className="size-5 text-primary" aria-hidden="true" />
-                  <h3 className="retro-title mt-5 text-sm">{item.title}</h3>
-                  <p className="mt-3 text-sm leading-6 text-muted-foreground">{item.copy}</p>
+
+          <Reveal>
+            <div
+              className="control-shell"
+              role="img"
+              aria-label="Veltrith popup with tone choices, one reply per post, and a draft staged in the comment box for the user to send"
+            >
+              <div className="control-head">
+                <span className="control-mark">
+                  <BrandMark />
+                </span>
+                <span className="control-identity">
+                  <strong>Veltrith</strong>
+                  <small>one reply for this post</small>
+                </span>
+                <span className="control-status">Ready</span>
+              </div>
+
+              <p className="control-context">Priya Nair · team growth post</p>
+              <p className="control-label">Tone</p>
+              <div className="control-tones">
+                <span data-active="true">Warm</span>
+                <span>Sharp</span>
+                <span>Short</span>
+              </div>
+
+              <p className="control-draft">
+                Congrats on the growth, Priya! Hiring for how people learn is a
+                smart lens. How do you test for it in interviews?
+              </p>
+
+              <div className="control-rows">
+                <div className="control-row">
+                  <span>Where the draft goes</span>
+                  <strong>Comment box, not the feed</strong>
                 </div>
-              );
-            })}
+                <div className="control-row">
+                  <span>Send button</span>
+                  <strong>You press it</strong>
+                </div>
+                <div className="control-row">
+                  <span>Per-post limit</span>
+                  <strong>One reply</strong>
+                </div>
+              </div>
+
+              <div className="control-actions">
+                <span className="control-action-secondary">Preview</span>
+                <span className="control-action-primary">Insert reply</span>
+              </div>
+              <p className="control-note">
+                You can edit every word before anything is posted.
+              </p>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section
+        className="site-shell site-section border-y border-[var(--hairline)]"
+        aria-labelledby="privacy-title"
+      >
+        <div className="mb-12 max-w-3xl">
+          <p className="site-kicker">Privacy</p>
+          <h2
+            id="privacy-title"
+            className="font-heading text-4xl leading-[1.05] tracking-[-0.035em] sm:text-5xl"
+          >
+            Your feed stays yours.
+          </h2>
+          <p className="site-subtitle">
+            One post becomes one draft. Here is exactly where each kind of
+            signal goes — and what Veltrith never reads.
+          </p>
+        </div>
+
+        <Reveal>
+          <div className="boundary-grid">
+            <div className="boundary-card">
+              <div className="boundary-card-head">
+                <p className="site-eyebrow">Stays local</p>
+                <span className="boundary-count">01</span>
+              </div>
+              <h3>On your device</h3>
+              <ul className="boundary-list">
+                <li>The post you point to</li>
+                <li>The draft Veltrith writes</li>
+                <li>Messages, local history, and logs</li>
+              </ul>
+              <p className="boundary-status">No feed archive</p>
+            </div>
+
+            <div className="boundary-card">
+              <div className="boundary-card-head">
+                <p className="site-eyebrow">Stored on start</p>
+                <span className="boundary-count">02</span>
+              </div>
+              <h3>Only when you run it</h3>
+              <ul className="boundary-list">
+                <li>LinkedIn platform, name, handle, profile URL</li>
+                <li>X platform, name, handle, profile URL</li>
+                <li>Saved in your private Veltrith space</li>
+              </ul>
+              <p className="boundary-status">One run, one record</p>
+            </div>
+
+            <div className="boundary-card">
+              <div className="boundary-card-head">
+                <p className="site-eyebrow">Never touched</p>
+                <span className="boundary-count">03</span>
+              </div>
+              <h3>Outside the product</h3>
+              <ul className="boundary-list">
+                <li>Facebook profile details</li>
+                <li>Messages and private content</li>
+                <li>Auto-posting and saved feed history</li>
+              </ul>
+              <p className="boundary-status">Facebook is read-only</p>
+            </div>
           </div>
-        </div>
+
+          <div className="boundary-foot">
+            <p className="boundary-foot-copy">
+              <LockKeyhole className="mr-2 inline size-4 align-[-2px] text-primary" aria-hidden="true" />
+              No hosted account. No request-access list. No archive to browse.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <LinkButton href="/trust" secondary>
+                Read the privacy map
+              </LinkButton>
+              <LinkButton href="/docs" secondary>
+                See the setup
+              </LinkButton>
+            </div>
+          </div>
+        </Reveal>
       </section>
 
-      <section className="site-shell site-section" aria-labelledby="boundary-title">
-        <p className="site-kicker">Data boundary</p>
-        <h2 id="boundary-title" className="retro-title text-3xl sm:text-4xl">
-          Know exactly what crosses the line.
-        </h2>
-        <div className="mt-8 overflow-x-auto">
-          <table className="site-table">
-            <caption className="sr-only">Veltrith data boundaries</caption>
-            <thead>
-              <tr>
-                <th scope="col">Data</th>
-                <th scope="col">Sent to Console</th>
-                <th scope="col">Where it stays</th>
-              </tr>
-            </thead>
-            <tbody>
-              {boundaries.map(([data, sent, location]) => (
-                <tr key={data}>
-                  <th scope="row" className="font-normal text-foreground">{data}</th>
-                  <td>{sent}</td>
-                  <td className="text-muted-foreground">{location}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="mt-6 text-sm leading-7 text-muted-foreground">
-          Veltrith is a local-first system with three parts: a Chrome extension, a local relay, and a console for captured profile details. Starting a run on LinkedIn or X sends that platform&apos;s profile details to the configured Veltrith Console. Facebook does not capture or send a profile. Activity, posts, comments, messages, and log lines are not sent to the Console.
-        </p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <LinkButton href="/trust" secondary>Read the trust model</LinkButton>
-          <LinkButton href="/docs" secondary>Inspect setup and endpoints</LinkButton>
-        </div>
-      </section>
-
-      <section className="site-shell site-section border-y border-border" aria-labelledby="faq-title">
-        <p className="site-kicker">Questions</p>
-        <h2 id="faq-title" className="retro-title text-3xl sm:text-4xl">
-          Straight answers.
-        </h2>
-        <div className="mt-10">
+      <section className="site-shell site-section" aria-labelledby="faq-title">
+        <div className="grid gap-10 lg:grid-cols-[0.75fr_1.25fr]">
+          <div>
+            <p className="site-kicker">Questions</p>
+            <h2
+              id="faq-title"
+              className="font-heading text-4xl leading-[1.05] tracking-[-0.035em] sm:text-5xl"
+            >
+              Good questions, plainly answered.
+            </h2>
+          </div>
           <FaqList items={faqs} />
         </div>
       </section>
 
-      <section className="site-shell site-section">
-        <div className="site-panel flex flex-col gap-8 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p className="site-eyebrow">Ready when you are</p>
-            <h2 className="retro-title mt-3 text-2xl">Open the console. Keep the signal.</h2>
-            <p className="mt-3 text-sm leading-6 text-muted-foreground">
-              Sign in to review captured profile signals, or read the docs before you deploy.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <Link href="/console/login" className="site-link">
-              Open console <ArrowRight className="size-4" aria-hidden="true" />
-            </Link>
-            <LinkButton href="/docs" secondary>Docs</LinkButton>
+      <section id="install" className="site-shell pb-24">
+        <div className="site-aurora-shell isolate px-6 py-14 sm:px-12 sm:py-20">
+          <AmbientAurora className="site-aurora-layer" />
+          <div className="relative z-10 grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
+            <div>
+              <p className="site-eyebrow">Install</p>
+              <h2 className="mt-4 font-heading text-4xl leading-[1.05] tracking-[-0.035em] sm:text-5xl">
+                One reply. Then back to work.
+              </h2>
+              <p className="mt-5 max-w-xl text-sm leading-7 text-muted-foreground">
+                Add the extension to Chrome. Open a LinkedIn or X post. Veltrith
+                writes the reply in your voice and puts it in the comment box —
+                you edit it, press send, and get on with your day.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3 lg:justify-end">
+              <MagneticLink href={extensionInstallUrl} className="site-link">
+                Add to Chrome
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </MagneticLink>
+              <Link href="/docs" className="site-link-secondary">
+                Read the setup
+                <ArrowUpRight className="size-4" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </div>
-        <ul className="sr-only">
-          {faqs.map((faq) => (
-            <li key={faq.question}>
-              <Check aria-hidden="true" /> {faq.question}
-            </li>
-          ))}
-        </ul>
       </section>
     </>
   );

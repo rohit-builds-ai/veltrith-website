@@ -180,26 +180,23 @@ try {
     const html = String(body);
     const text = textFromHtml(html);
     assert.equal(response.status, 200);
-    assert.match(html, /data-site-header/);
-    assert.match(html, /data-site-logo/);
+    assert.match(html, /class="marketing-hero"/);
+    assert.match(html, /M24 38H68L128 142H188L232 38L128 218Z/);
     assert.match(html, /application\/ld\+json/);
     assert.match(html, /rel="canonical"/);
-    assert.match(text, /Presence with intent\./);
-    assert.match(text, /Veltrith turns LinkedIn and X activity into a clear signal/);
-    assert.match(text, /Veltrith Agent/);
-    assert.match(text, /Veltrith Relay/);
-    assert.match(text, /Veltrith Console/);
-    assert.match(text, /LinkedIn \/ X profile details/);
+    assert.match(text, /One reply\. Then back to work\./);
+    assert.match(text, /drafts a reply in your voice/);
+    assert.match(text, /Add to Chrome/);
     assert.doesNotMatch(html, /data-brand-logo/);
   });
 
   await check("public routes render complete page copies", async () => {
     const pages = [
-      ["/product", "Three clear jobs"],
-      ["/how-it-works", "From feed signal to bounded action"],
-      ["/trust", "A local-first system, described precisely"],
-      ["/docs", "Run it locally"],
-      ["/contact", "Request access with the right context"]
+      ["/product", "One reply. Then back to work."],
+      ["/how-it-works", "Notice, decide, guard, act."],
+      ["/trust", "A signal, not a record."],
+      ["/docs", "Install it. Then get back to work."],
+      ["/contact", "Know what you're installing."]
     ];
 
     for (const [path, heading] of pages) {
@@ -223,7 +220,7 @@ try {
     const llms = await request("/llms.txt");
     assert.equal(llms.response.status, 200);
     assert.match(String(llms.body), /# Veltrith/);
-    assert.match(String(llms.body), /Activity, posts, comments, messages/);
+    assert.match(String(llms.body), /No feed archive, message scrape, stored comment drafts/);
 
     const home = await request("/");
     const html = String(home.body);
@@ -238,14 +235,12 @@ try {
     assert.match(image.response.headers.get("content-type") || "", /image\/png/);
   });
 
-  await check("legacy console routes redirect to the console", async () => {
-    const login = await rawRedirect("/login");
-    assert.equal(login.status, 308);
-    assert.equal(new URL(login.location, baseUrl).pathname, "/console/login");
-
-    const dashboard = await rawRedirect("/dashboard");
-    assert.equal(dashboard.status, 308);
-    assert.equal(new URL(dashboard.location, baseUrl).pathname, "/console");
+  await check("public routes do not redirect into the console", async () => {
+    for (const path of ["/login", "/dashboard"]) {
+      const result = await rawRedirect(path);
+      assert.notEqual(result.status, 308);
+      assert.doesNotMatch(result.location, /\/console/);
+    }
   });
 
   await check("unauthenticated console redirects to console login", async () => {

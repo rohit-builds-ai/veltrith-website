@@ -38,7 +38,7 @@ export function ModeToggle() {
   return (
     <button
       type="button"
-      className="retro-button inline-flex items-center gap-2 px-3 py-2"
+      className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[var(--hairline)] bg-[var(--surface)] px-3 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-60"
       aria-label={`Theme ${labels[current]}. Switch to ${labels[upcoming]}.`}
       title={`Theme: ${labels[current]}`}
       data-theme-choice={current}

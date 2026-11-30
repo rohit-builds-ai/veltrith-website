@@ -1,12 +1,16 @@
 import { ImageResponse } from "next/og";
 import { siteConfig } from "@/lib/site";
 
-export const alt = "Veltrith — Presence with intent";
+export const alt = "Veltrith — One reply. Then back to work.";
 export const size = {
   width: 1200,
   height: 630
 };
 export const contentType = "image/png";
+
+const logoMark = `data:image/svg+xml;utf8,${encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><g fill="#ffffff"><path fill-rule="evenodd" d="M24 38H68L128 142H188L232 38L128 218ZM104 154H152V190H104Z"/></g></svg>`
+)}`;
 
 export default function Image() {
   return new ImageResponse(
@@ -33,18 +37,26 @@ export default function Image() {
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                backgroundColor: siteConfig.palette.ink,
-                color: siteConfig.palette.light,
-                fontSize: 52,
-                fontWeight: 700
+                borderRadius: 22,
+                background: `linear-gradient(135deg, ${siteConfig.palette.violet}, ${siteConfig.palette.cyan})`,
+                padding: 16
               }}
             >
-              V
+              <div
+                style={{
+                  width: 52,
+                  height: 52,
+                  backgroundImage: `url(${logoMark})`,
+                  backgroundSize: "contain",
+                  backgroundRepeat: "no-repeat",
+                  backgroundPosition: "center",
+                }}
+              />
             </div>
             <div style={{ display: "flex", flexDirection: "column" }}>
               <div style={{ fontSize: 34, fontWeight: 700, letterSpacing: "-0.04em" }}>VELTRITH</div>
-              <div style={{ fontSize: 18, color: siteConfig.palette.ember, letterSpacing: "0.16em" }}>
-                PRESENCE LAYER
+              <div style={{ fontSize: 18, color: siteConfig.palette.violet, letterSpacing: "0.16em" }}>
+                ONE REPLY AT A TIME
               </div>
             </div>
           </div>
@@ -57,28 +69,31 @@ export default function Image() {
               letterSpacing: "0.12em"
             }}
           >
-            LOCAL-FIRST
+            CHROME EXTENSION
           </div>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-          <div style={{ fontSize: 96, fontWeight: 700, letterSpacing: "-0.06em", lineHeight: 1 }}>
-            Presence with intent.
+          <div style={{ fontSize: 88, fontWeight: 700, letterSpacing: "-0.06em", lineHeight: 1 }}>
+            One reply.
+          </div>
+          <div style={{ fontSize: 88, fontWeight: 700, letterSpacing: "-0.06em", lineHeight: 1 }}>
+            Then back to work.
           </div>
           <div style={{ fontSize: 28, lineHeight: 1.35, maxWidth: 940 }}>
-            A signal layer for LinkedIn and X engagement, routed through one calm console.
+            Veltrith drafts a reply in your voice and drops it into the comment box. You edit it and press send.
           </div>
         </div>
 
         <div style={{ display: "flex", gap: 16, fontSize: 18 }}>
-          <div style={{ display: "flex", padding: "10px 18px", backgroundColor: siteConfig.palette.ember, color: siteConfig.palette.paper }}>
-            AGENT
+          <div style={{ display: "flex", padding: "10px 18px", backgroundColor: siteConfig.palette.violet, color: siteConfig.palette.paper }}>
+            LINKEDIN
+          </div>
+          <div style={{ display: "flex", padding: "10px 18px", backgroundColor: siteConfig.palette.cyan, color: siteConfig.palette.paper }}>
+            X
           </div>
           <div style={{ display: "flex", padding: "10px 18px", border: `2px solid ${siteConfig.palette.ink}` }}>
-            RELAY
-          </div>
-          <div style={{ display: "flex", padding: "10px 18px", border: `2px solid ${siteConfig.palette.ink}` }}>
-            CONSOLE
+            YOU PRESS SEND
           </div>
         </div>
       </div>

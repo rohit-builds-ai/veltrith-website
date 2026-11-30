@@ -1,9 +1,19 @@
 import type { ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
-import { Geist_Mono } from "next/font/google";
+import { DM_Sans, Fraunces, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import { siteConfig, siteUrl } from "@/lib/site";
 import "./globals.css";
+
+const fraunces = Fraunces({
+  variable: "--font-display",
+  subsets: ["latin"]
+});
+
+const dmSans = DM_Sans({
+  variable: "--font-body",
+  subsets: ["latin"]
+});
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
@@ -43,18 +53,22 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F7F4EE" },
-    { media: "(prefers-color-scheme: dark)", color: "#151515" }
+    { media: "(prefers-color-scheme: light)", color: "#F5F1E8" },
+    { media: "(prefers-color-scheme: dark)", color: "#17120F" }
   ]
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={geistMono.variable} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${fraunces.variable} ${dmSans.variable} ${geistMono.variable}`}
+      suppressHydrationWarning
+    >
       <body className="min-h-full flex flex-col">
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
+          defaultTheme="dark"
           enableSystem
           disableTransitionOnChange
         >

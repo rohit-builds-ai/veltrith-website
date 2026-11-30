@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import SplitText from "@/components/SplitText";
 
 export function PageHero({
   eyebrow,
@@ -14,11 +15,23 @@ export function PageHero({
   children?: ReactNode;
 }) {
   return (
-    <section className="site-shell site-section pb-10">
-      <p className="site-kicker">{eyebrow}</p>
-      <h1 className="site-title max-w-4xl">{title}</h1>
-      <p className="site-subtitle">{description}</p>
-      {children ? <div className="mt-8 flex flex-wrap gap-3">{children}</div> : null}
+    <section className="marketing-page-hero">
+      <div className="site-shell">
+        <p className="marketing-page-kicker">{eyebrow}</p>
+        <h1 className="marketing-page-title mt-6">
+          <SplitText
+            tag="span"
+            text={title}
+            splitType="words"
+            effect="rise"
+            trigger="load"
+            duration={0.7}
+            staggerFrom="start"
+          />
+        </h1>
+        <p className="marketing-page-lede">{description}</p>
+        {children ? <div className="marketing-page-actions">{children}</div> : null}
+      </div>
     </section>
   );
 }

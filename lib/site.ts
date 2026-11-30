@@ -1,33 +1,37 @@
 import type { Metadata } from "next";
 
 const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+const configuredInstallUrl = process.env.NEXT_PUBLIC_EXTENSION_URL?.trim();
 
 export const siteUrl = configuredSiteUrl
   ? new URL(configuredSiteUrl)
   : new URL("http://localhost:3001");
 
+export const extensionInstallUrl = configuredInstallUrl || "/#install";
+
 export const siteConfig = {
   name: "Veltrith",
-  consoleName: "Veltrith Console",
-  tagline: "Presence with intent.",
+  tagline: "One reply. Then back to work.",
   description:
-    "Veltrith turns LinkedIn and X activity into a clear signal, then routes the right response through one calm console.",
+    "Open the LinkedIn or X feed you already use. Veltrith reads one post, drafts a reply in your voice, and drops it into the comment box. You edit it and press send.",
   applicationCategory: "ProductivityApplication",
-  operatingSystem: "Chrome extension with a local Node relay",
+  operatingSystem: "Chrome extension",
   palette: {
-    ink: "#151515",
-    paper: "#F7F4EE",
-    ember: "#C66A2E",
-    light: "#F2A66B"
+    ink: "#17151A",
+    paper: "#F4F1EC",
+    light: "#F4F1EC",
+    violet: "#6D5EFC",
+    cyan: "#12A4B6",
+    mint: "#2DD4BF",
+    ember: "#F2A65A"
   }
 } as const;
 
 export const primaryNav = [
   { label: "Product", href: "/product" },
   { label: "How it works", href: "/how-it-works" },
-  { label: "Trust", href: "/trust" },
-  { label: "Docs", href: "/docs" },
-  { label: "Contact", href: "/contact" }
+  { label: "Privacy", href: "/trust" },
+  { label: "Setup", href: "/docs" }
 ] as const;
 
 export const publicPaths = [
@@ -48,11 +52,11 @@ export const structuredData = {
   description: siteConfig.description,
   url: siteUrl.toString(),
   featureList: [
-    "Local-first decision relay",
-    "LinkedIn and X profile capture",
-    "Review and auto modes",
-    "Atomic claim guard",
-    "Local audit trail"
+    "Reads the visible LinkedIn or X post in front of you",
+    "Drafts one reply in your voice and inserts it into the comment box",
+    "You edit the reply and press send yourself",
+    "Review mode and personal limits keep each run bounded",
+    "No feed archive, message scrape, or stored comment drafts"
   ]
 };
 

@@ -1,85 +1,65 @@
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight, Menu } from "lucide-react";
+import { BrandMark } from "@/components/site/brand-mark";
 import { ModeToggle } from "@/components/mode-toggle";
-import { primaryNav } from "@/lib/site";
+import { extensionInstallUrl, primaryNav } from "@/lib/site";
 
 export function SiteHeader() {
   return (
-    <header
-      data-site-header
-      className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur"
-    >
-      <div className="site-shell flex h-16 items-center justify-between gap-4">
-        <Link href="/" className="flex items-center gap-3" aria-label="Veltrith home">
-          <span data-site-logo className="relative block size-9 shrink-0">
-            <Image
-              src="/icon-light.svg"
-              alt=""
-              width={36}
-              height={36}
-              priority
-              className="dark:hidden"
-            />
-            <Image
-              src="/icon-dark.svg"
-              alt=""
-              width={36}
-              height={36}
-              priority
-              className="hidden dark:block"
-            />
+    <header data-site-header className="site-header-shell">
+      <div className="site-header-inner">
+        <Link href="/" className="site-brand" aria-label="Veltrith home">
+          <span data-site-logo className="site-logo-mark shrink-0">
+            <BrandMark title="Veltrith" />
           </span>
-          <span>
-            <span className="retro-title block text-sm">Veltrith</span>
-            <span className="retro-muted block text-[0.6rem]">presence with intent</span>
+          <span className="site-brand-wordmark">
+            <span className="block font-heading text-lg tracking-[-0.04em]">Veltrith</span>
+            <span className="mt-1 block font-mono text-[0.55rem] uppercase tracking-[0.2em] text-muted-foreground">
+              one reply at a time
+            </span>
           </span>
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-6 lg:flex">
+        <nav aria-label="Primary" className="site-nav-center">
           {primaryNav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="text-xs uppercase tracking-widest text-muted-foreground transition-colors hover:text-foreground focus-visible:text-foreground"
-            >
+            <Link key={item.href} href={item.href} className="site-nav-link">
               {item.label}
             </Link>
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
-          <ModeToggle />
-          <Link
-            href="/console/login"
-            className="retro-button hidden items-center gap-2 px-3 py-2 text-xs sm:inline-flex"
-          >
-            Open console
-            <ArrowRight className="size-3.5" aria-hidden="true" />
+        <div className="flex items-center gap-2 sm:gap-3">
+          <span className="hidden sm:inline-flex">
+            <ModeToggle />
+          </span>
+          <Link href={extensionInstallUrl} className="site-access-link">
+            Add to Chrome
+            <ArrowUpRight className="size-3.5" aria-hidden="true" />
           </Link>
           <details className="relative lg:hidden">
-            <summary className="retro-button inline-flex cursor-pointer list-none px-3 py-2 text-xs [&::-webkit-details-marker]:hidden">
-              Menu
+            <summary className="site-menu-summary">
+              <Menu className="size-4" aria-hidden="true" />
+              <span className="ml-2">Menu</span>
             </summary>
-            <nav
-              aria-label="Mobile"
-              className="retro-panel absolute right-0 top-full mt-2 flex w-56 flex-col gap-1 p-3"
-            >
+            <nav aria-label="Mobile" className="site-menu-panel">
               {primaryNav.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="px-2 py-2 text-xs uppercase tracking-widest hover:bg-muted focus-visible:bg-muted"
+                  className="block rounded-xl px-3 py-2.5 text-sm text-muted-foreground transition-colors hover:bg-[var(--surface-strong)] hover:text-foreground"
                 >
                   {item.label}
                 </Link>
               ))}
               <Link
-                href="/console/login"
-                className="mt-2 border-t border-border px-2 pt-3 text-xs uppercase tracking-widest text-primary"
+                href={extensionInstallUrl}
+                className="mt-2 block rounded-xl bg-primary px-3 py-2.5 text-center text-sm font-semibold text-primary-foreground"
               >
-                Open console
+                Add to Chrome
               </Link>
+              <div className="mt-2 border-t border-[var(--hairline)] px-3 pt-3">
+                <ModeToggle />
+              </div>
             </nav>
           </details>
         </div>

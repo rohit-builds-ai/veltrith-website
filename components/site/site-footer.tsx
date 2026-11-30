@@ -1,72 +1,78 @@
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, CodeXml } from "lucide-react";
-import { primaryNav, siteConfig } from "@/lib/site";
+import { ArrowUpRight } from "lucide-react";
+import { BrandMark } from "@/components/site/brand-mark";
+import { extensionInstallUrl, primaryNav } from "@/lib/site";
 
 export function SiteFooter() {
   return (
-    <footer className="mt-auto border-t border-border bg-background">
-      <div className="site-shell py-12">
-        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
+    <footer className="site-footer-shell">
+      <div className="site-shell">
+        <div className="site-footer-top">
           <div>
-            <div className="flex items-center gap-3">
-              <span className="relative block size-9 shrink-0">
-                <Image src="/icon-light.svg" alt="" width={36} height={36} className="dark:hidden" />
-                <Image src="/icon-dark.svg" alt="" width={36} height={36} className="hidden dark:block" />
+            <Link href="/" className="site-brand" aria-label="Veltrith home">
+              <span className="site-logo-mark site-logo-mark-lg shrink-0">
+                <BrandMark title="Veltrith" />
               </span>
-              <div>
-                <p className="retro-title text-sm">Veltrith</p>
-                <p className="retro-muted text-[0.65rem]">{siteConfig.tagline}</p>
-              </div>
-            </div>
-            <p className="mt-5 max-w-md text-sm leading-6 text-muted-foreground">
-              A local-first presence layer for LinkedIn and X, with one console for the profile signals that matter.
+            </Link>
+            <p className="site-footer-wordmark mt-6">Veltrith.</p>
+            <p className="site-footer-intro">
+              One reply on LinkedIn or X. You edit it, you press send.
             </p>
           </div>
 
-          <div>
-            <p className="retro-muted mb-4">Explore</p>
-            <ul className="grid gap-2 text-sm">
-              {primaryNav.map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href} className="hover:text-primary focus-visible:text-primary">
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+          <div className="site-footer-col">
+            <p className="site-eyebrow">Explore</p>
+            {primaryNav.map((item) => (
+              <Link key={item.href} href={item.href} className="site-footer-link">
+                {item.label}
+              </Link>
+            ))}
           </div>
 
-          <div>
-            <p className="retro-muted mb-4">System</p>
-            <ul className="grid gap-2 text-sm">
-              <li>
-                <Link href="/docs" className="inline-flex items-center gap-1.5 hover:text-primary focus-visible:text-primary">
-                  Setup guide <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                </Link>
-              </li>
-              <li>
-                <Link href="/trust" className="inline-flex items-center gap-1.5 hover:text-primary focus-visible:text-primary">
-                  Data boundaries <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                </Link>
-              </li>
-              <li>
-                <Link href="/console/login" className="inline-flex items-center gap-1.5 hover:text-primary focus-visible:text-primary">
-                  Veltrith Console <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                </Link>
-              </li>
-              <li>
-                <span className="inline-flex items-center gap-1.5 text-muted-foreground">
-                  <CodeXml className="size-3.5" aria-hidden="true" />
-                  Source in your deployment
-                </span>
-              </li>
-            </ul>
+          <div className="site-footer-col">
+            <p className="site-eyebrow">Start here</p>
+            <Link href="/product" className="site-footer-link inline-flex items-center gap-1.5">
+              What it does <ArrowUpRight className="size-3.5" aria-hidden="true" />
+            </Link>
+            <Link href="/how-it-works" className="site-footer-link inline-flex items-center gap-1.5">
+              See the flow <ArrowUpRight className="size-3.5" aria-hidden="true" />
+            </Link>
+            <Link href="/trust" className="site-footer-link inline-flex items-center gap-1.5">
+              Privacy promise <ArrowUpRight className="size-3.5" aria-hidden="true" />
+            </Link>
+            <Link href="/docs" className="site-footer-link inline-flex items-center gap-1.5">
+              Setup guide <ArrowUpRight className="size-3.5" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="site-footer-col">
+            <p className="site-eyebrow">Install</p>
+            <Link href={extensionInstallUrl} className="site-footer-link inline-flex items-center gap-1.5">
+              Add to Chrome <ArrowUpRight className="size-3.5" aria-hidden="true" />
+            </Link>
+            <p className="mt-6 font-mono text-[0.62rem] uppercase leading-6 tracking-[0.14em] text-muted-foreground">
+              LinkedIn and X
+              <br />
+              Facebook read-only
+              <br />
+              No feed archive
+            </p>
           </div>
         </div>
 
-        <div className="site-rule mt-10 flex flex-wrap items-center justify-between gap-3 pt-6 text-xs text-muted-foreground">
-          <p>Veltrith is local-first. Profile details from LinkedIn and X are the only data sent to Console.</p>
+        <div className="site-footer-call mb-12">
+          <div>
+            <p className="site-eyebrow">Install</p>
+            <p className="site-footer-call-title">One reply. Then back to work.</p>
+          </div>
+          <Link href={extensionInstallUrl} className="site-link">
+            Add to Chrome
+            <ArrowUpRight className="size-4" aria-hidden="true" />
+          </Link>
+        </div>
+
+        <div className="site-rule flex flex-wrap items-center justify-between gap-3 py-6 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-muted-foreground">
+          <p>Illustrative product mockups. No live feed data shown.</p>
           <p>No invented metrics. No testimonials. No pricing claims.</p>
         </div>
       </div>

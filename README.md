@@ -27,7 +27,7 @@ No feed archive. No comment history. No message store. Just profile signals, gua
 | **Security headers** | Consistent response headers and request IDs on every response |
 | **Operational readiness** | Health and Neon Postgres readiness endpoints for deployment checks |
 
-The public website lives at `/`. The private console lives at `/console`, with sign-in at `/console/login`. Legacy `/login` and `/dashboard` routes redirect to the new private routes.
+The public website lives at `/`. The private console lives at `/console`, with sign-in at `/console/login`.
 
 <details>
 <summary><strong>What the console intentionally does not do</strong></summary>

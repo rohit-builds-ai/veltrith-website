@@ -6,15 +6,15 @@ const text = `# ${siteConfig.name}
 
 ${siteConfig.description}
 
-Veltrith is a local-first system with three parts: a Chrome extension, a local relay, and a console for captured profile details. Starting a run on LinkedIn or X sends that platform's profile details to the configured Veltrith Console. Facebook does not capture or send a profile. Activity, posts, comments, messages, and log lines are not sent to the Console.
+Veltrith is a local-first Chrome extension paired with a helper you run. It reads the LinkedIn or X post in front of you, drafts one reply in your voice, and inserts it into the comment box. You edit it and press send. Facebook is read-only: no profile capture, no activity, no auto-posting. Posts, comments, messages, and log lines stay on your device.
 
 ## Product
 
-- Chrome agent for LinkedIn, X, and Facebook.
-- Decisions are COMMENT, LIKE with a reaction, or SKIP.
-- Default mode is auto; review mode leaves comments in the editor and does not auto-like.
-- Ads, low-score posts, controversial topics, and repeated posts are skipped.
-- Atomic claims, per-account history, counts, pauses, and breaks limit activity.
+- Chrome extension for one reply at a time on LinkedIn and X; Facebook is read-only.
+- Choose Warm, Sharp, or Short, then edit the inserted reply before sending.
+- Review mode keeps the draft in the platform editor and never posts on its own.
+- One reply per post, counts, pauses, quiet windows, and breaks keep each run bounded.
+- No feed archive, message scrape, stored comment drafts, or feed-wide scoring.
 
 ## Documentation
 
@@ -22,7 +22,7 @@ Veltrith is a local-first system with three parts: a Chrome extension, a local r
 - How it works: ${siteUrl}/how-it-works
 - Trust and data boundaries: ${siteUrl}/trust
 - Technical docs: ${siteUrl}/docs
-- Contact and access checklist: ${siteUrl}/contact
+- Questions: ${siteUrl}/contact
 - Sitemap: ${siteUrl}/sitemap.xml
 `;
 
