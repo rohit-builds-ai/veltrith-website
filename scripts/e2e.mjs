@@ -184,19 +184,19 @@ try {
     assert.match(html, /M24 38H68L128 142H188L232 38L128 218Z/);
     assert.match(html, /application\/ld\+json/);
     assert.match(html, /rel="canonical"/);
-    assert.match(text, /One reply\. Then back to work\./);
-    assert.match(text, /drafts a reply in your voice/);
+    assert.match(text, /Replies that sound like you\./);
+    assert.match(text, /hosted model/);
     assert.match(text, /Add to Chrome/);
     assert.doesNotMatch(html, /data-brand-logo/);
   });
 
   await check("public routes render complete page copies", async () => {
     const pages = [
-      ["/product", "One reply. Then back to work."],
-      ["/how-it-works", "Notice, decide, guard, act."],
-      ["/trust", "A signal, not a record."],
-      ["/docs", "Install it. Then get back to work."],
-      ["/contact", "Know what you're installing."]
+      ["/product", "What Veltrith does"],
+      ["/how-it-works", "How it works"],
+      ["/trust", "Privacy and data flow"],
+      ["/docs", "Setup guide"],
+      ["/contact", "Contact"]
     ];
 
     for (const [path, heading] of pages) {
@@ -220,7 +220,7 @@ try {
     const llms = await request("/llms.txt");
     assert.equal(llms.response.status, 200);
     assert.match(String(llms.body), /# Veltrith/);
-    assert.match(String(llms.body), /No feed archive, message scrape, stored comment drafts/);
+    assert.match(String(llms.body), /hosted model router at https:\/\/openrouter\.ai\/api\/v1\/chat\/completions/);
 
     const home = await request("/");
     const html = String(home.body);
@@ -256,7 +256,7 @@ try {
     const { response, body } = await request("/console/login");
     assert.equal(response.status, 200);
     const text = textFromHtml(String(body));
-    assert.match(String(body), /Theme (System|Light|Dark)\. Switch to (System|Light|Dark)\./);
+    assert.match(String(body), /Switch between light and dark theme/);
     assert.match(String(body), /data-login-brand-logo/);
     assert.match(String(body), /data-login-brand-name/);
     assert.match(text, /Veltrith Console/);
@@ -270,8 +270,7 @@ try {
     const { response, body } = await request("/console/login");
     assert.equal(response.status, 200);
     assert.match(String(body), /site\.webmanifest/);
-    assert.match(String(body), /icon-light\.svg/);
-    assert.match(String(body), /icon-dark\.svg/);
+    assert.match(String(body), /\/icon\.svg/);
 
     const manifest = await request("/site.webmanifest");
     assert.equal(manifest.response.status, 200);
@@ -407,10 +406,9 @@ try {
     assert.match(html, /fill="#0A66C2"/);
     assert.match(html, /data-brand-icon="x"/);
     assert.match(html, /fill="#000000"/);
-    assert.match(html, /icon-light\.svg/);
-    assert.match(html, /icon-dark\.svg/);
+    assert.match(html, /\/icon\.svg/);
     assert.match(html, /aria-label="Logout"/);
-    assert.match(html, /Theme (System|Light|Dark)\. Switch to (System|Light|Dark)\./);
+    assert.match(html, /Switch between light and dark theme/);
     assert.match(text, /Page 1 of 1/);
   });
 

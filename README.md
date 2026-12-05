@@ -13,9 +13,9 @@
 
 ---
 
-Veltrith Console is the private side of Veltrith. It is where the few details worth following up on land after an agent run, and where everything else deliberately stays out.
+Veltrith Console is the private side of Veltrith. It stores profile records from LinkedIn and X runs.
 
-No feed archive. No comment history. No message store. Just profile signals, guarded access, and a page that stays calm under pressure.
+The console stores profile records only. Feed post history, generated comments and action logs stay in the extension's local stores and in relay log files on disk; messages are never read or collected.
 
 ## What it does
 
@@ -32,7 +32,7 @@ The public website lives at `/`. The private console lives at `/console`, with s
 <details>
 <summary><strong>What the console intentionally does not do</strong></summary>
 
-It does not store activity, posts, comments, messages, or log lines. It is not a feed monitor, inbox, analytics suite, or growth dashboard. Transactional data lives in Neon Postgres; DuckDB is not used.
+The console does not store posts, reactions, comments, messages or log lines. The local relay receives action log rows, which can include submitted comment text, and writes them to disk. Transactional data lives in Neon Postgres; DuckDB is not used.
 
 </details>
 
@@ -40,16 +40,19 @@ It does not store activity, posts, comments, messages, or log lines. It is not a
 
 | Data | Console behavior |
 | --- | --- |
-| LinkedIn profile details | Stored when an agent run starts on LinkedIn |
-| X profile details | Stored when an agent run starts on X |
+| LinkedIn profile details | Platform, name, profile URL, install ID and extension version are stored when a run starts |
+| X profile details | Platform, name, X handle, profile URL, install ID and extension version are stored when a run starts |
 | Facebook profile details | Not captured and not sent |
-| Posts, reactions, comments, messages | Never sent to the console |
-| Activity and log lines | Remain local for dedupe and audit |
+| Posts and post text | Sent to ext-server API routes for model analysis, not to the console/profile DB |
+| Generated drafts | Staged in the platform editor and saved locally as `generatedComment`, not sent to the console |
+| Submitted comments | Can be included in ext-server activity log events (stdout/server logs), not stored in the profile table |
+| Messages and DMs | Never read or collected |
+| Activity and log lines | Kept in local stores and sent to ext-server, logged as structured events; not stored in the profile table |
 
 <details>
 <summary><strong>Full disclosure</strong></summary>
 
-Veltrith is a local-first system with three parts: a Chrome extension, a local relay, and a console for captured profile details. Starting a run on LinkedIn or X sends that platform’s profile details to the configured Veltrith Console. Facebook does not capture or send a profile. Activity, posts, comments, messages, and log lines are not sent to the Console.
+Veltrith has three parts: a Chrome extension, ext-server API routes in the Next.js app, and a console for captured profile details. Content scripts scan visible feed posts on LinkedIn, X and Facebook; the background worker sends extracted post text to `/api/ext-server/analyze-post`, and ext-server calls OpenRouter’s hosted chat completions API. Starting a LinkedIn or X run saves profile details in IndexedDB and sends them to the configured dashboard API and Neon Postgres profiles table. Facebook runs can auto-submit comments and likes, but no Facebook profile details are captured. Feed post details and generated comments are kept in chrome.storage.local and IndexedDB; chrome.storage.local keeps around 2,000 history records. Action log rows, which can include submitted comment text, are sent to `/api/ext-server/log` and emitted as structured server logs. Messages and DMs are never read or collected.
 
 </details>
 
@@ -129,6 +132,18 @@ pnpm audit
 The site and console follow the system colour preference by default. Use the header toggle to switch between System, Light, and Dark; the choice persists locally and stays in sync across tabs.
 
 </details>
+
+## Ext-server (consolidated relay)
+
+The extension relay is now hosted inside this Next.js app under `ext-server/` and exposed as:
+
+- `GET/POST /api/ext-server/health`
+- `POST /api/ext-server/analyze-post`
+- `POST /api/ext-server/generate-comment`
+- `POST /api/ext-server/log`
+- `GET /api/ext-server/metrics`
+
+Set `OPENROUTER_API_KEY`, `RELAY_API_KEY`, `ALLOWED_EXTENSION_IDS`, and `PUBLIC_BASE_URL` in Vercel. The extension should point its relay URL to the deployed app base URL (for example `https://<app>.vercel.app`).
 
 ## Reference
 

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, Menu } from "lucide-react";
-import { BrandMark } from "@/components/site/brand-mark";
+import { Logo } from "@/components/site/logo";
 import { ModeToggle } from "@/components/mode-toggle";
 import { extensionInstallUrl, primaryNav } from "@/lib/site";
 
@@ -9,14 +9,8 @@ export function SiteHeader() {
     <header data-site-header className="site-header-shell">
       <div className="site-header-inner">
         <Link href="/" className="site-brand" aria-label="Veltrith home">
-          <span data-site-logo className="site-logo-mark shrink-0">
-            <BrandMark title="Veltrith" />
-          </span>
-          <span className="site-brand-wordmark">
-            <span className="block font-heading text-lg tracking-[-0.04em]">Veltrith</span>
-            <span className="mt-1 block font-mono text-[0.55rem] uppercase tracking-[0.2em] text-muted-foreground">
-              one reply at a time
-            </span>
+          <span data-site-logo className="shrink-0">
+            <Logo size={30} />
           </span>
         </Link>
 

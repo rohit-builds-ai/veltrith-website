@@ -42,19 +42,15 @@ export const metadata: Metadata = {
   },
   manifest: "/site.webmanifest",
   icons: {
-    icon: [
-      { url: "/icon-light.svg", media: "(prefers-color-scheme: light)" },
-      { url: "/icon-dark.svg", media: "(prefers-color-scheme: dark)" },
-      { url: "/favicon.ico", sizes: "48x48" }
-    ],
+    icon: [{ url: "/icon.svg" }, { url: "/favicon.ico", sizes: "48x48" }],
     apple: "/apple-touch-icon.png"
   }
 };
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F5F1E8" },
-    { media: "(prefers-color-scheme: dark)", color: "#17120F" }
+    { media: "(prefers-color-scheme: light)", color: siteConfig.palette.light },
+    { media: "(prefers-color-scheme: dark)", color: siteConfig.palette.dark }
   ]
 };
 
@@ -68,7 +64,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body className="min-h-full flex flex-col">
         <ThemeProvider
           attribute="class"
-          defaultTheme="dark"
+          defaultTheme="system"
           enableSystem
           disableTransitionOnChange
         >

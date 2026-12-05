@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { gsap } from "gsap";
 import SplitText from "@/components/SplitText";
-import { BrandMark } from "@/components/site/brand-mark";
+import { Logo } from "@/components/site/logo";
 import { usePrefersReducedMotion } from "@/components/site/motion";
 import { extensionInstallUrl } from "@/lib/site";
 
@@ -172,23 +172,14 @@ export function MarketingHero() {
   const toastOpen = activePhase === "posted";
 
   return (
-    <div className="marketing-hero">
-      <header className="nav">
-        <div className="brand">
-          <i><BrandMark title="Veltrith" /></i>
-          Veltrith
-        </div>
-        <Link href={extensionInstallUrl} className="cta">
-          Add to Chrome
-        </Link>
-      </header>
-
+    <section className="marketing-hero" aria-labelledby="hero-title">
       <div className="hero">
         <div>
-          <h1>
+          <p className="site-kicker">Chrome extension for LinkedIn and X</p>
+          <h1 id="hero-title">
             <SplitText
               tag="span"
-              text="One reply. Then back to work."
+              text="Replies that sound like you."
               splitType="words"
               effect="rise"
               trigger="view"
@@ -197,7 +188,7 @@ export function MarketingHero() {
             />
           </h1>
           <p className="lede">
-            Open your LinkedIn or X feed. Veltrith reads the post, drafts a reply in your voice, and drops it into the comment box. You edit it and press send.
+            Veltrith scans visible posts on LinkedIn and X, sends the post text through a local helper to a hosted model, and stages a reply you can review, edit and send. Auto mode can post when enabled.
           </p>
           <div className="row">
             <Link href={extensionInstallUrl} className="cta">
@@ -220,7 +211,7 @@ export function MarketingHero() {
                   </div>
                   <div className="url">{activePlatform === "li" ? "linkedin.com/feed" : "x.com/home"}</div>
                   <div className={`ext ${extActive ? "on" : ""}`} ref={extRef}>
-                    <BrandMark />
+                    <Logo variant="mark" fixed size={18} />
                   </div>
                 </div>
 
@@ -326,6 +317,32 @@ export function MarketingHero() {
                         <div className="xsnd" ref={xSendRef}>Reply</div>
                       </div>
                     </div>
+                    <div className="xp xp-filler">
+                      <div className="hd top">
+                        <div className="av av-x av-sm">JK</div>
+                        <div className="xs xs-50" />
+                      </div>
+                      <div className="xs" />
+                      <div className="xs xs-70" />
+                      <div className="act">
+                        <span>💬 12</span>
+                        <span>↻ 8</span>
+                        <span>♡ 240</span>
+                      </div>
+                    </div>
+                    <div className="xp xp-filler">
+                      <div className="hd top">
+                        <div className="av av-am av-sm">SL</div>
+                        <div className="xs xs-70" />
+                      </div>
+                      <div className="xs" />
+                      <div className="xs xs-50" />
+                      <div className="act">
+                        <span>💬 6</span>
+                        <span>↻ 3</span>
+                        <span>♡ 118</span>
+                      </div>
+                    </div>
                     {activePhase === "posted" && activePlatform === "x" ? (
                       <div className="xp x-posted">
                         <div className="av av-am av-sm">AM</div>
@@ -351,7 +368,7 @@ export function MarketingHero() {
 
                 <div className={`pop ${popupOpen ? "open" : ""} ${activePhase === "ready" ? "ready" : ""}`} data-feed-popup="true">
                   <div className="ph">
-                    <b><BrandMark /></b>
+                    <b><Logo variant="mark" fixed size={18} /></b>
                     Veltrith
                     <small>{activePhase === "ready" ? "Draft ready" : "Reading post…"}</small>
                   </div>
@@ -387,6 +404,6 @@ export function MarketingHero() {
           <div className="base" />
         </div>
       </div>
-    </div>
+    </section>
   );
 }

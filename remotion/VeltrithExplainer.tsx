@@ -1,25 +1,26 @@
 import type { FC, ReactNode } from "react";
 import { AbsoluteFill, Easing, Sequence, interpolate, useCurrentFrame } from "remotion";
 
-const ACCENT = "#6d5efc";
-const ACCENT_BLUE = "#12a4b6";
+const ACCENT = "#b5472b";
+const ACCENT_BLUE = "#8b5e3c";
 const ACCENT_TEAL = "#2dd4bf";
 const ACCENT_AMBER = "#f2a65a";
-const TEXT = "#17151a";
-const MUTED = "#6b6672";
-const BACKGROUND = "#f4f1ec";
+const TEXT = "#15110f";
+const MUTED = "#6b645f";
+const BACKGROUND = "#f6f3ee";
 const LINE = "rgba(23, 21, 26, 0.12)";
 const LI_BLUE = "#0a66c2";
 const X_BLUE = "#1d9bf0";
 const LI_CANVAS = "#f3f2ef";
 const WHITE = "#ffffff";
+const PAPER = "#f7f4ee";
 const INK = "#1d2226";
 
 function LogoMark({ size }: { size: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 256 256" aria-hidden="true">
       <path
-        fill="#ffffff"
+        fill={PAPER}
         fillRule="evenodd"
         d="M24 38H68L128 142H188L232 38L128 218ZM104 154H152V190H104Z"
       />
@@ -78,8 +79,7 @@ function SceneShell({
         style={{
           position: "absolute",
           inset: 0,
-          backgroundImage: `radial-gradient(circle at 78% 24%, ${ACCENT}33, transparent 42%), radial-gradient(circle at 12% 88%, ${ACCENT_TEAL}26, transparent 46%), linear-gradient(${LINE} 1px, transparent 1px), linear-gradient(90deg, ${LINE} 1px, transparent 1px)`,
-          backgroundSize: "auto, 48px 48px, 48px 48px",
+          backgroundColor: BACKGROUND,
           opacity: 0.7,
         }}
       />
@@ -103,12 +103,12 @@ function SceneShell({
               borderRadius: 10,
               display: "grid",
               placeItems: "center",
-              background: `linear-gradient(135deg, ${ACCENT}, ${ACCENT_BLUE})`,
+              background: INK,
             }}
           >
             <LogoMark size={22} />
           </div>
-          VELTRITH
+          Veltrith
         </div>
       <div
         style={{
@@ -116,9 +116,8 @@ function SceneShell({
           top: 36,
           right: 48,
           color: MUTED,
-          fontFamily: "monospace",
+          fontFamily: "Arial, sans-serif",
           fontSize: 12,
-          letterSpacing: 3,
         }}
       >
         {label}
@@ -173,10 +172,8 @@ function Copy({
       <div
         style={{
           color: ACCENT,
-          fontFamily: "monospace",
-          fontSize: 12,
-          letterSpacing: 4,
-          textTransform: "uppercase",
+          fontFamily: "Arial, sans-serif",
+          fontSize: 14,
         }}
       >
         {kicker}
@@ -288,7 +285,7 @@ function Laptop({
               alignItems: "center",
               padding: "0 10px",
               color: "#c9c9d0",
-              fontFamily: "monospace",
+              fontFamily: "Arial, sans-serif",
               fontSize: 9,
             }}
           >
@@ -301,7 +298,7 @@ function Laptop({
               borderRadius: 7,
               display: "grid",
               placeItems: "center",
-              background: `linear-gradient(135deg, ${ACCENT}, ${ACCENT_BLUE})`,
+              background: INK,
             }}
           >
             <LogoMark size={16} />
@@ -561,9 +558,7 @@ function XFeed({ frame }: { frame: number }) {
                 borderRadius: 5,
                 padding: "5px 0",
                 textAlign: "center",
-                fontSize: 8,
-                letterSpacing: 1,
-                textTransform: "uppercase",
+                fontSize: 10,
                 border: `1px solid ${index === active ? X_BLUE : "#dfe3e8"}`,
                 background: index === active ? X_BLUE : "transparent",
                 color: index === active ? WHITE : "#536471",
@@ -611,13 +606,13 @@ function Popup({
       }}
     >
       <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-        <div style={{ width: 30, height: 30, borderRadius: 10, background: `linear-gradient(135deg, ${ACCENT}, ${ACCENT_BLUE})`, display: "grid", placeItems: "center" }}>
+        <div style={{ width: 30, height: 30, borderRadius: 10, background: INK, display: "grid", placeItems: "center" }}>
           <LogoMark size={20} />
         </div>
         <div style={{ fontFamily: "Georgia, serif", fontSize: 17 }}>Veltrith</div>
-        <div style={{ marginLeft: "auto", color: "#b9b7c4", fontFamily: "monospace", fontSize: 8, letterSpacing: 1 }}>DRAFT READY</div>
+        <div style={{ marginLeft: "auto", color: "#b9b7c4", fontFamily: "Arial, sans-serif", fontSize: 10 }}>Draft ready</div>
       </div>
-      <div style={{ marginTop: 14, color: ACCENT, fontFamily: "monospace", fontSize: 9, letterSpacing: 3, textTransform: "uppercase" }}>Reading the room</div>
+      <div style={{ marginTop: 14, color: ACCENT, fontFamily: "Arial, sans-serif", fontSize: 11 }}>Post context</div>
       <div style={{ marginTop: 6, fontFamily: "Georgia, serif", fontSize: 22, lineHeight: 1.15 }}>{title}</div>
       <div style={{ marginTop: 12, borderRadius: 10, border: "1px solid #34353c", padding: 10, color: "#eceaf1", fontSize: 11, lineHeight: 1.5 }}>
         {quote}
@@ -630,22 +625,20 @@ function Popup({
               borderRadius: 8,
               padding: "7px 0",
               textAlign: "center",
-              fontFamily: "monospace",
-              fontSize: 8,
-              letterSpacing: 1,
-              textTransform: "uppercase",
+              fontFamily: "Arial, sans-serif",
+              fontSize: 10,
               border: `1px solid ${choice === active ? ACCENT : "#34353c"}`,
-              background: choice === active ? `linear-gradient(120deg, ${ACCENT}, ${ACCENT_BLUE})` : "transparent",
-              color: choice === active ? WHITE : "#b9b7c4",
+              background: choice === active ? ACCENT : "transparent",
+              color: choice === active ? INK : "#b9b7c4",
             }}
           >
             {choice}
           </div>
         ))}
       </div>
-      <div style={{ display: "flex", justifyContent: "space-between", marginTop: 12, paddingTop: 10, borderTop: "1px solid #34353c", color: "#b9b7c4", fontFamily: "monospace", fontSize: 8, letterSpacing: 1 }}>
-        <span>1 reply today</span>
-        <span>4h quiet window</span>
+      <div style={{ display: "flex", justifyContent: "space-between", marginTop: 12, paddingTop: 10, borderTop: "1px solid #34353c", color: "#b9b7c4", fontFamily: "Arial, sans-serif", fontSize: 10 }}>
+        <span>Review or auto</span>
+        <span>Local limits</span>
       </div>
     </div>
   );
@@ -681,13 +674,13 @@ function Stage({ children }: { children: ReactNode }) {
 function NoticeScene() {
   const frame = useCurrentFrame();
   return (
-    <SceneShell frame={frame} total={42} index={0} label="01 / NOTICE">
+    <SceneShell frame={frame} total={42} index={0} label="Scan">
       <Stage>
         <Copy
           frame={frame}
-          kicker="One reply at a time"
-          title="Open the feed."
-          body="Veltrith reads the post in front of you and drafts one reply worth your attention."
+          kicker="Visible posts"
+          title="The feed you already use."
+          body="The extension scans visible posts on LinkedIn, X and Facebook while it runs."
         />
       </Stage>
       <div style={{ position: "absolute", right: 56, top: 140 }}>
@@ -697,8 +690,8 @@ function NoticeScene() {
       </div>
       <Popup
         frame={frame}
-        title="Signal detected"
-        quote="A specific question, not a broadcast. Worth a thoughtful reply."
+        title="Draft ready"
+        quote="Post text goes through a hosted model. The reply is staged for review."
         active="Comment"
       />
     </SceneShell>
@@ -708,13 +701,13 @@ function NoticeScene() {
 function DecideScene() {
   const frame = useCurrentFrame();
   return (
-    <SceneShell frame={frame} total={42} index={1} label="02 / DECIDE">
+    <SceneShell frame={frame} total={42} index={1} label="Draft">
       <Stage>
         <Copy
           frame={frame}
-          kicker="Your voice"
-          title="Read one draft."
-          body="Warm, sharp, or short. Choose the tone, edit the reply, and keep the last word."
+          kicker="Review or auto"
+          title="You choose the mode."
+          body="Review stages a comment for you to send. Auto mode can submit comments and likes."
         />
       </Stage>
       <div style={{ position: "absolute", right: 56, top: 140 }}>
@@ -724,8 +717,8 @@ function DecideScene() {
       </div>
       <Popup
         frame={frame}
-        title="Context matched"
-        quote="This thread is asking for lived experience. Add one detail, then leave."
+        title="Reply staged"
+        quote="Tone choices stay available: Warm, Sharp and Short. Edit before sending in Review mode."
         active="Comment"
       />
     </SceneShell>
@@ -735,13 +728,13 @@ function DecideScene() {
 function GuardrailsScene() {
   const frame = useCurrentFrame();
   return (
-    <SceneShell frame={frame} total={42} index={2} label="03 / GUARD">
+    <SceneShell frame={frame} total={42} index={2} label="Control">
       <Stage>
         <Copy
           frame={frame}
-          kicker="Clear boundaries"
+          kicker="Local controls"
           title="Limits stay visible."
-          body="One reply today, quiet windows, and review mode keep the loop small and deliberate."
+          body="Drafts and feed history are saved locally. Profile details go to the configured dashboard."
         />
       </Stage>
       <div style={{ position: "absolute", right: 56, top: 140 }}>
@@ -751,9 +744,9 @@ function GuardrailsScene() {
       </div>
       <Popup
         frame={frame}
-        title="Limits in force"
-        quote="Review mode is on. The comment waits in your editor. No automatic likes."
-        active="Skip"
+        title="Local history"
+        quote="Review mode leaves the send to you. Auto mode follows your local comment and like limits."
+        active="Short"
       />
     </SceneShell>
   );
@@ -769,7 +762,7 @@ function ActScene() {
   const opacity = enter(frame, 4, 12);
 
   return (
-    <SceneShell frame={frame} total={42} index={3} label="04 / ACT">
+    <SceneShell frame={frame} total={42} index={3} label="Choose">
       <div
         style={{
           position: "absolute",
@@ -781,14 +774,14 @@ function ActScene() {
           transform: `scale(${scale})`,
         }}
       >
-        <div style={{ color: ACCENT, fontFamily: "monospace", fontSize: 13, letterSpacing: 4, textTransform: "uppercase" }}>
-          You press send
+        <div style={{ color: ACCENT, fontFamily: "Arial, sans-serif", fontSize: 16 }}>
+          Review or auto
         </div>
         <div style={{ marginTop: 18, fontFamily: "Georgia, serif", fontSize: 78, lineHeight: 1.02, letterSpacing: -2, maxWidth: 900 }}>
-          One reply. Then back to work.
+          Replies that sound like you.
         </div>
-        <div style={{ marginTop: 20, color: MUTED, fontFamily: "monospace", fontSize: 12, letterSpacing: 3 }}>
-          CHROME EXTENSION · LINKEDIN + X · YOUR EDIT, YOUR SEND
+        <div style={{ marginTop: 20, color: MUTED, fontFamily: "Arial, sans-serif", fontSize: 14 }}>
+          Chrome extension · LinkedIn, X and Facebook · Drafts staged for review
         </div>
       </div>
     </SceneShell>

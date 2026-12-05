@@ -90,22 +90,7 @@ export default async function DashboardPage({
         <div>
           <div className="flex items-center gap-3">
             <span data-brand-logo className="relative block size-9 shrink-0">
-              <Image
-                src="/icon-light.svg"
-                alt=""
-                width={36}
-                height={36}
-                priority
-                className="dark:hidden"
-              />
-              <Image
-                src="/icon-dark.svg"
-                alt=""
-                width={36}
-                height={36}
-                priority
-                className="hidden dark:block"
-              />
+              <Image src="/icon.svg" alt="" width={36} height={36} priority />
             </span>
             <span>
               <span className="retro-title block text-lg">Veltrith</span>

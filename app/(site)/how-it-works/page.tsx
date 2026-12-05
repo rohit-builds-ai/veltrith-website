@@ -1,80 +1,80 @@
 import type { Metadata } from "next";
-import { Check, Clock3, Puzzle, ShieldCheck } from "lucide-react";
-import SpotlightCard from "@/components/SpotlightCard";
-import { XLaptop } from "@/components/site/feed-mock";
 import { FaqList, LinkButton, PageHero } from "@/components/site/page-hero";
-import { SignalFlow } from "@/components/site/signal-flow";
-import { SiteVideo } from "@/components/site/site-video";
-import { extensionInstallUrl, pageMetadata } from "@/lib/site";
+import { pageMetadata } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "How it works: One reply. Then back to work.",
+  title: "How it works",
   description:
-    "Open your LinkedIn or X feed. Veltrith reads the post, drafts a reply in your voice, and drops it into the comment box. You edit it and press send.",
+    "Load the unpacked extension in Chrome, configure the local helper and optional dashboard, then open LinkedIn, X or Facebook. The extension scans visible posts, stages replies, and runs in Review or Auto mode.",
   path: "/how-it-works"
 });
 
-const setup = [
+const setupSteps = [
   {
-    number: "01",
-    icon: Puzzle,
-    title: "Install in Chrome",
-    body: "Add Veltrith, then open the LinkedIn or X tab you already use. Facebook stays read-only."
+    title: "Load the unpacked extension",
+    body: "In Chrome, open chrome://extensions, enable Developer mode, choose Load unpacked, and select the extension folder. This is an unpacked extension that you install from a local folder."
   },
   {
-    number: "02",
-    icon: ShieldCheck,
-    title: "Pair your helper",
-    body: "Connect the popup to the helper on your computer. The model connection stays with you, not with a shared account."
+    title: "Configure the helper and dashboard",
+    body: "The toolbar icon opens settings; it does not draft a reply. Set the helper URL, usually http://localhost:3000. Set a dashboard URL and ingest token only if you want profile details sent to a dashboard. The OpenRouter key belongs in the helper environment, not in the popup."
   },
   {
-    number: "03",
-    icon: Clock3,
-    title: "Set the limits",
-    body: "Set maximum likes and comments, add pauses and breaks, and choose which repeats or sensitive topics to skip."
+    title: "Set the controls",
+    body: "Choose Review or Auto, write the persona and goal text, and set max likes and max comments. Save the settings before you start a run."
   },
   {
-    number: "04",
-    icon: Check,
-    title: "Start one run",
-    body: "Start from the popup. One visible post is claimed at a time. Review stages the reply in the editor; Auto submits within your limits."
+    title: "Open a supported feed",
+    body: "Sign in to LinkedIn, X or Facebook in the same Chrome profile. Open the feed and use the on-page Start control to begin. Clicking the extension icon only opens settings."
+  },
+  {
+    title: "Scan visible posts and stage a reply",
+    body: "The extension reads posts visible in that tab and sends the post text through the local helper to OpenRouter. The returned reply is placed in the platform comment editor. Messages and DMs are not read."
+  },
+  {
+    title: "Review or let Auto run",
+    body: "Review leaves the reply in the editor for you to edit and post. Auto can submit comments and likes when enabled, within the counts you set. Use Stop on the feed page to end the run."
   }
 ];
 
-const guardrails = [
+const flowRows = [
   {
-    title: "One claim per post",
-    copy: "A post is claimed before any action, so the same post cannot be acted on twice."
+    title: "Read",
+    body: "Posts visible in the open LinkedIn, X or Facebook feed. Messages and DMs are outside this flow."
   },
   {
-    title: "Limits on every run",
-    copy: "Maximum likes and comments, pauses, and breaks sit between a decision and the platform."
+    title: "Draft",
+    body: "Post text is sent through the local helper to OpenRouter. The reply is staged in the platform editor."
   },
   {
-    title: "Known skips",
-    copy: "Ads, repeats, and sensitive topics are passed over before a decision appears."
+    title: "Store",
+    body: "Generated drafts, feed history and activity records stay local in chrome.storage.local and IndexedDB. History is capped at 2000 records."
   },
   {
-    title: "A local record",
-    copy: "Decisions and reasons stay in history and logs on your device."
+    title: "Send",
+    body: "Post text goes to the helper. On LinkedIn and X, profile details go to a configured dashboard. Facebook profile details are not captured."
   }
 ];
 
 const faqs = [
   {
-    question: "Does Veltrith send replies without me?",
+    question: "Does clicking the toolbar icon draft a reply?",
     answer:
-      "In Review mode, the reply is dropped into the LinkedIn or X comment box for you to edit and send; likes are not submitted. In Auto mode, allowed comments and likes are submitted one at a time within your limits. You choose the mode in the popup."
+      "No. The icon opens the settings popup. A run starts from the control panel on the LinkedIn, X or Facebook page after the feed has loaded."
   },
   {
-    question: "Can I stop a run?",
+    question: "Can the extension read DMs?",
     answer:
-      "Yes. Pause or break the run from the popup, lower your limits, or switch to Review mode at any time."
+      "No. It reads posts visible in the open feed. It does not open or read messages or direct messages."
   },
   {
-    question: "What does the extension read?",
+    question: "What does Facebook do in a run?",
     answer:
-      "During a run, it evaluates posts visible in your logged-in LinkedIn or X feed. Feed activity, drafts, messages, and logs stay on your device. Profile details are saved only when a run starts; Facebook stays read-only."
+      "Facebook posts in the visible feed are read in Chrome. A reply can be staged in the editor, and Auto mode can submit comments and likes. Facebook profile details are not captured or sent."
+  },
+  {
+    question: "Is the dashboard required?",
+    answer:
+      "No. The helper and the reply staging flow do not need a dashboard. A dashboard URL and ingest token are only used when you want LinkedIn and X profile details sent to that dashboard."
   }
 ];
 
@@ -82,118 +82,58 @@ export default function HowItWorksPage() {
   return (
     <>
       <PageHero
-        eyebrow="How it works // one reply at a time"
-        title="One reply. Then back to work."
-        description="Open your LinkedIn or X feed. Veltrith reads one post, drafts a reply in your voice, and drops it into the comment box. Edit it, press send, and move on."
+        title="How it works"
+        description="Load the unpacked extension in Chrome, set the helper and dashboard URLs, and open a supported feed. The extension reads visible posts, stages a reply in the platform editor, then waits for you in Review mode or submits when Auto mode is enabled."
       >
-        <LinkButton href={extensionInstallUrl}>Add to Chrome</LinkButton>
-        <LinkButton href="/product" secondary>Compare modes</LinkButton>
+        <LinkButton href="/docs">Open setup guide</LinkButton>
       </PageHero>
 
-      <section className="site-shell pt-2" aria-label="Veltrith on X">
-        <div className="grid items-center gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-          <div>
-            <p className="site-kicker">On the feed</p>
-            <h2 className="mt-5 font-heading text-4xl leading-[1.05] tracking-[-0.035em] sm:text-5xl">
-              One post comes forward. The rest keeps scrolling.
-            </h2>
-            <p className="site-lead mt-6">
-              Veltrith checks the posts visible in your tab, claims one eligible
-              post, and drafts a reply grounded in what that post says. Ads,
-              repeats, and sensitive topics are passed over.
-            </p>
-          </div>
-          <XLaptop />
-        </div>
-      </section>
-
       <section className="site-shell site-section" aria-labelledby="setup-title">
-        <p className="site-kicker">Setup</p>
-        <h2 id="setup-title" className="font-heading text-4xl leading-[1.05] tracking-[-0.035em] sm:text-5xl">
-          Four steps from install to first reply.
+        <h2 id="setup-title" className="max-w-3xl font-heading text-3xl sm:text-4xl">
+          Setup and first run
         </h2>
-        <div className="mt-10 grid gap-5 lg:grid-cols-2">
-          {setup.map((step, index) => {
-            const Icon = step.icon;
-            const spotlightColors = [
-              "rgba(109, 40, 217, 0.2)",
-              "rgba(37, 99, 235, 0.2)",
-              "rgba(15, 118, 110, 0.2)",
-              "rgba(180, 83, 9, 0.2)"
-            ];
-            return (
-              <SpotlightCard
-                key={step.number}
-                className="site-card"
-                spotlightColor={spotlightColors[index]}
-                intensity={0.8}
-                spotlightSize={280}
-                theme="light"
-              >
-                <div className="flex items-start justify-between gap-4">
-                  <p className="site-eyebrow">{step.number}</p>
-                  <Icon className="size-5 text-primary" aria-hidden="true" />
-                </div>
-                <h3 className="mt-6 font-heading text-2xl tracking-[-0.03em]">{step.title}</h3>
-                <p className="mt-4 text-sm leading-7 text-muted-foreground">{step.body}</p>
-              </SpotlightCard>
-            );
-          })}
-        </div>
+        <ol className="mt-8 grid gap-5 md:grid-cols-2">
+          {setupSteps.map((step) => (
+            <li key={step.title} className="site-panel">
+              <h3 className="break-words font-heading text-2xl">{step.title}</h3>
+              <p className="mt-4 break-words text-sm leading-7 text-muted-foreground">{step.body}</p>
+            </li>
+          ))}
+        </ol>
       </section>
 
-      <section className="site-shell site-section border-y border-[var(--hairline)]" aria-labelledby="loop-title">
-        <p className="site-kicker">One decision</p>
-        <h2 id="loop-title" className="font-heading text-4xl leading-[1.05] tracking-[-0.035em] sm:text-5xl">
-          Watch one reply land.
+      <section className="site-shell site-section border-t border-[var(--hero-line)]" aria-labelledby="flow-title">
+        <h2 id="flow-title" className="max-w-3xl font-heading text-3xl sm:text-4xl">
+          What happens in the feed
         </h2>
-        <p className="site-subtitle mb-10">
-          A short muted walkthrough: one post is noticed, a reply is drafted, and your limits decide whether it waits in the editor or gets submitted.
-        </p>
-        <SiteVideo />
-      </section>
-
-      <section className="site-shell site-section" aria-labelledby="flow-title">
-        <p className="site-kicker">The flow</p>
-        <h2 id="flow-title" className="font-heading text-4xl leading-[1.05] tracking-[-0.035em] sm:text-5xl">
-          Notice, decide, guard, act.
-        </h2>
-        <p className="site-subtitle">
-          Four steps with one job each. Nothing reaches the platform until the limits allow it.
-        </p>
-        <div className="mt-10">
-          <SignalFlow />
-        </div>
-      </section>
-
-      <section className="site-shell site-section border-y border-[var(--hairline)]" aria-labelledby="guard-title">
-        <div className="mb-10 max-w-3xl">
-          <p className="site-kicker">Guardrails</p>
-          <h2 id="guard-title" className="font-heading text-4xl leading-[1.05] tracking-[-0.035em] sm:text-5xl">
-            Boundaries before every action.
-          </h2>
-        </div>
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {guardrails.map((item) => (
-            <div key={item.title} className="site-card h-full">
-              <h3 className="font-heading text-xl tracking-[-0.02em]">{item.title}</h3>
-              <p className="mt-4 text-sm leading-7 text-muted-foreground">{item.copy}</p>
-            </div>
+        <div className="mt-8 grid gap-6 md:grid-cols-2">
+          {flowRows.map((row) => (
+            <section key={row.title} className="site-panel">
+              <h3 className="font-heading text-2xl">{row.title}</h3>
+              <p className="mt-4 text-sm leading-7 text-muted-foreground">{row.body}</p>
+            </section>
           ))}
         </div>
+        <p className="mt-6 max-w-3xl text-sm leading-7 text-muted-foreground">
+          LinkedIn and X remain the main platforms for profile capture. Facebook is handled in the same
+          feed flow, but no Facebook profile details are stored or sent.
+        </p>
       </section>
 
-      <section className="site-shell site-section" aria-labelledby="how-faq-title">
-        <p className="site-kicker">Before you start</p>
-        <h2 id="how-faq-title" className="font-heading text-4xl leading-[1.05] tracking-[-0.035em] sm:text-5xl">
-          Questions before you start.
+      <section className="site-shell site-section border-t border-[var(--hero-line)]" aria-labelledby="how-faq-title">
+        <h2 id="how-faq-title" className="max-w-3xl font-heading text-3xl sm:text-4xl">
+          Common questions
         </h2>
-        <div className="mt-10">
+        <div className="mt-8">
           <FaqList items={faqs} />
         </div>
         <div className="mt-8 flex flex-wrap gap-3">
-          <LinkButton href="/trust">Read the privacy map</LinkButton>
-          <LinkButton href="/docs" secondary>See the setup</LinkButton>
+          <LinkButton href="/docs" secondary>
+            Setup details
+          </LinkButton>
+          <LinkButton href="/trust" secondary>
+            Privacy map
+          </LinkButton>
         </div>
       </section>
     </>

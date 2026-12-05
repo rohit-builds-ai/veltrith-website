@@ -2,19 +2,10 @@
 
 import Link from "next/link";
 import type { MouseEvent, ReactNode } from "react";
-import { useRef, useSyncExternalStore } from "react";
-import {
-  motion,
-  useAnimationFrame,
-  useMotionValue,
-  useScroll,
-  useSpring,
-  useTransform,
-  useVelocity
-} from "motion/react";
+import { useSyncExternalStore } from "react";
+import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 
 const revealEase = [0.22, 1, 0.36, 1] as const;
-
 const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
 
 function subscribeToReducedMotion(callback: () => void) {
@@ -64,130 +55,6 @@ export function Reveal({
     >
       {children}
     </motion.div>
-  );
-}
-
-const noiseRows = [
-  ["the feed", "12 new posts"],
-  ["a hot take", "already forgotten"],
-  ["sponsored", "scroll past"],
-  ["a reply", "more noise"],
-  ["a repost", "not yours"],
-  ["one post", "worth it"]
-] as const;
-
-export function SignalHero() {
-  const stageRef = useRef<HTMLDivElement>(null);
-  const reduce = usePrefersReducedMotion();
-  const { scrollYProgress } = useScroll({
-    target: stageRef,
-    offset: ["start end", "end start"]
-  });
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 120,
-    damping: 28,
-    mass: 0.35
-  });
-  const dashOffset = useTransform(smoothProgress, [0.08, 0.72], [1, 0]);
-  const noiseOpacity = useTransform(smoothProgress, [0.05, 0.6], [1, 0.22]);
-  const pillOpacity = useTransform(smoothProgress, [0.24, 0.62], [0, 1]);
-  const pillY = useTransform(smoothProgress, [0.24, 0.62], [18, 0]);
-
-  return (
-    <div ref={stageRef} className="signal-stage" aria-hidden="true">
-      <div className="hero-glow" />
-      <motion.div
-        className="signal-noise"
-        style={reduce ? undefined : { opacity: noiseOpacity }}
-      >
-        {noiseRows.map(([label, meta]) => (
-          <div key={label} className="signal-noise-row">
-            <span>{label}</span>
-            <span>{meta}</span>
-          </div>
-        ))}
-      </motion.div>
-
-      <svg className="signal-svg" viewBox="0 0 600 360" preserveAspectRatio="none">
-        <path
-          className="signal-path-base"
-          d="M 10 282 C 140 282 170 86 300 172 S 470 58 590 92"
-        />
-        <motion.path
-          className="signal-path"
-          d="M 10 282 C 140 282 170 86 300 172 S 470 58 590 92"
-          pathLength={1}
-          style={{ strokeDasharray: 1, strokeDashoffset: reduce ? 0 : dashOffset }}
-        />
-      </svg>
-
-      <motion.div
-        className="signal-pill"
-        style={reduce ? undefined : { opacity: pillOpacity, y: pillY }}
-      >
-        <span className="signal-pill-dot" />
-        <span className="font-mono text-[0.62rem] uppercase tracking-[0.18em] text-muted-foreground">
-          one clear call
-        </span>
-        <strong>COMMENT</strong>
-      </motion.div>
-    </div>
-  );
-}
-
-export function VelocityMarquee({ text }: { text: string }) {
-  const baseX = useMotionValue(0);
-  const groupRef = useRef<HTMLDivElement>(null);
-  const direction = useRef(1);
-  const reduce = usePrefersReducedMotion();
-  const { scrollY } = useScroll();
-  const velocity = useVelocity(scrollY);
-  const smoothVelocity = useSpring(velocity, { damping: 80, stiffness: 200 });
-  const velocityFactor = useTransform(smoothVelocity, [-1000, 0, 1000], [-5, 0, 5], {
-    clamp: false
-  });
-
-  useAnimationFrame((_, delta) => {
-    if (reduce) return;
-    const width = groupRef.current?.offsetWidth ?? 0;
-    if (!width) return;
-
-    const factor = velocityFactor.get();
-    if (factor < -0.12) direction.current = -1;
-    else if (factor > 0.12) direction.current = 1;
-
-    const moveBy = direction.current * 0.08 * delta * (1 + Math.abs(factor));
-    let next = (baseX.get() + moveBy) % width;
-    if (next > 0) next -= width;
-    baseX.set(next);
-  });
-
-  if (reduce) {
-    return (
-      <div className="marquee-viewport border-y border-[var(--hairline)]">
-        <p className="marquee-group justify-center">{text}</p>
-      </div>
-    );
-  }
-
-  return (
-    <>
-      <span className="sr-only">{text}</span>
-      <div className="marquee-viewport border-y border-[var(--hairline)]" role="presentation">
-        <motion.div className="marquee-track" style={{ x: baseX }}>
-          <div ref={groupRef} className="marquee-group">
-            <span>{text}</span>
-            <span>{text}</span>
-            <span>{text}</span>
-          </div>
-          <div className="marquee-group" aria-hidden="true">
-            <span>{text}</span>
-            <span>{text}</span>
-            <span>{text}</span>
-          </div>
-        </motion.div>
-      </div>
-    </>
   );
 }
 

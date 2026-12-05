@@ -1,147 +1,102 @@
 import type { Metadata } from "next";
-import { CircleAlert, FileText, GitBranch, LockKeyhole } from "lucide-react";
-import SpotlightCard from "@/components/SpotlightCard";
-import { FaqList, LinkButton, PageHero } from "@/components/site/page-hero";
-import { extensionInstallUrl, pageMetadata } from "@/lib/site";
+import Link from "next/link";
+import { LinkButton, PageHero } from "@/components/site/page-hero";
+import { pageMetadata } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Questions",
+  title: "Contact",
   description:
-    "Straight answers before you install: setup, the one-reply flow, and what stays on your device. Never share passwords or tokens.",
+    "This is a static site with no public support desk. Use the setup guide, privacy map and install section for current information.",
   path: "/contact"
 });
 
-const paths = [
+const destinations = [
   {
-    icon: FileText,
-    title: "Setup",
-    copy: "Add the extension to Chrome, pair your helper, and set your limits before the first reply."
+    href: "/docs",
+    title: "Setup guide",
+    body: "Helper setup, environment variables, extension settings, local storage and reset behavior."
   },
   {
-    icon: GitBranch,
-    title: "Decision flow",
-    copy: "See how one visible post becomes one suggestion, then Comment, Like, or Skip."
-  },
-  {
-    icon: LockKeyhole,
+    href: "/trust",
     title: "Privacy map",
-    copy: "See what stays on your device, what's saved when a run starts, and what's never captured."
+    body: "What is stored locally, what is sent to the helper or a configured dashboard, and what is never read."
+  },
+  {
+    href: "/#install",
+    title: "Install section",
+    body: "Where to find the install steps for loading the unpacked extension in Chrome."
   }
 ];
 
-const neverShare = [
-  "Passwords and sign-in cookies.",
-  "Model keys, access tokens, or helper secrets.",
-  "Full profile links, handles, or personal details.",
-  "Raw logs with account details.",
-  "Private messages or screenshots of other people."
-];
-
-const faqs = [
-  {
-    question: "Do I need an account or a plan?",
-    answer:
-      "No. Veltrith is a Chrome extension plus a helper on your computer. There is no hosted account or pricing plan here."
-  },
-  {
-    question: "Can I start small?",
-    answer:
-      "Yes. One platform, one short run, low caps on likes and comments. Adjust in the popup once the flow is familiar."
-  },
-  {
-    question: "Where do I look first?",
-    answer:
-      "Setup, the decision flow, and the privacy map. Redact passwords, tokens, profile links, and logs before you ask anything."
-  }
+const details = [
+  "The extension version and platform you were using.",
+  "Whether the helper health check passed.",
+  "The mode and the counts you had set.",
+  "A short description of what happened."
 ];
 
 export default function ContactPage() {
   return (
     <>
       <PageHero
-        eyebrow="Questions // before you install"
-        title="Know what you're installing."
-        description="Veltrith is local-first: a Chrome extension and a helper on your computer. Three pages cover setup, the one-reply flow, and what stays on your device."
+        title="Contact"
+        description="This is a static site. There is no public support desk and no monitored inbox. Use the pages below for current setup, data handling and install information."
       >
-        <LinkButton href={extensionInstallUrl}>Add to Chrome</LinkButton>
-        <LinkButton href="/trust" secondary>Privacy map</LinkButton>
+        <LinkButton href="/docs">Read setup guide</LinkButton>
       </PageHero>
 
-      <section className="site-shell site-section" aria-labelledby="paths-title">
-        <p className="site-kicker">Three places to look</p>
-        <h2 id="paths-title" className="font-heading text-4xl leading-[1.05] tracking-[-0.035em] sm:text-5xl">
-          Find your answer in three pages.
+      <section className="site-shell site-section" aria-labelledby="destinations-title">
+        <h2 id="destinations-title" className="max-w-3xl font-heading text-3xl sm:text-4xl">
+          Where to look
         </h2>
-        <div className="site-grid mt-10">
-          {paths.map((path, index) => {
-            const Icon = path.icon;
-            const spotlightColors = [
-              "rgba(109, 40, 217, 0.2)",
-              "rgba(37, 99, 235, 0.2)",
-              "rgba(15, 118, 110, 0.2)"
-            ];
-            return (
-              <SpotlightCard
-                key={path.title}
-                className="site-card"
-                spotlightColor={spotlightColors[index]}
-                intensity={0.8}
-                spotlightSize={280}
-                theme="light"
-              >
-                <Icon className="size-5 text-primary" aria-hidden="true" />
-                <h3 className="mt-5 font-heading text-xl tracking-[-0.02em]">{path.title}</h3>
-                <p className="mt-3 text-sm leading-7 text-muted-foreground">{path.copy}</p>
-              </SpotlightCard>
-            );
-          })}
+        <div className="mt-8 grid gap-6 md:grid-cols-3">
+          {destinations.map((destination) => (
+            <section key={destination.href} className="site-panel">
+              <h3 className="font-heading text-2xl">
+                <Link href={destination.href} className="underline underline-offset-4">
+                  {destination.title}
+                </Link>
+              </h3>
+              <p className="mt-4 text-sm leading-7 text-muted-foreground">{destination.body}</p>
+            </section>
+          ))}
         </div>
       </section>
 
-      <section className="site-shell site-section border-y border-[var(--hairline)]" aria-labelledby="never-title">
-        <div className="site-panel border-destructive/60">
-          <div className="flex items-start gap-4">
-            <CircleAlert className="mt-0.5 size-5 shrink-0 text-destructive" aria-hidden="true" />
-            <div>
-              <p className="site-eyebrow">Never share</p>
-              <h2 id="never-title" className="mt-3 font-heading text-3xl tracking-[-0.03em]">
-                Redact first, then ask.
-              </h2>
-            </div>
-          </div>
-          <ul className="mt-8 grid gap-3 sm:grid-cols-2">
-            {neverShare.map((item) => (
-              <li key={item} className="flex gap-3 border border-[var(--hairline)] p-4 text-sm leading-6">
-                <span aria-hidden="true" className="text-destructive">×</span>
-                {item}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="site-shell site-section" aria-labelledby="contact-faq-title">
-        <p className="site-kicker">Quick answers</p>
-        <h2 id="contact-faq-title" className="font-heading text-4xl leading-[1.05] tracking-[-0.035em] sm:text-5xl">
-          Before you install.
+      <section className="site-shell site-section border-t border-[var(--hero-line)]" aria-labelledby="share-title">
+        <h2 id="share-title" className="max-w-3xl font-heading text-3xl sm:text-4xl">
+          What to leave out
         </h2>
-        <div className="mt-10">
-          <FaqList items={faqs} />
-        </div>
+        <p className="mt-6 max-w-3xl text-base leading-8 text-muted-foreground">
+          Do not post or send passwords, OpenRouter keys, dashboard tokens, full profile URLs or unredacted
+          logs. If you describe a problem to someone you trust, include only the details below.
+        </p>
+        <ul className="mt-6 grid gap-3 md:grid-cols-2">
+          {details.map((detail) => (
+            <li key={detail} className="site-panel break-words text-sm leading-7 text-muted-foreground">
+              {detail}
+            </li>
+          ))}
+        </ul>
       </section>
 
-      <section className="site-shell pb-20">
-        <div className="site-panel flex flex-col gap-8 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p className="site-eyebrow">Self-serve</p>
-            <h2 className="mt-3 font-heading text-3xl tracking-[-0.03em]">The answer is on one of these pages.</h2>
-            <p className="mt-3 text-sm leading-7 text-muted-foreground">
-              Setup, the one-reply flow, and the privacy map cover the basics. Start there before you install.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <LinkButton href="/docs">Setup</LinkButton>
-            <LinkButton href="/how-it-works" secondary>How it works</LinkButton>
+      <section className="site-shell pb-20" aria-labelledby="contact-end-title">
+        <div className="site-panel">
+          <h2 id="contact-end-title" className="font-heading text-2xl">
+            Start with the docs
+          </h2>
+          <p className="mt-4 max-w-3xl text-sm leading-7 text-muted-foreground">
+            The setup guide and privacy map cover the current extension behavior. The home page install
+            section covers loading it in Chrome.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <LinkButton href="/docs">Setup guide</LinkButton>
+            <LinkButton href="/trust" secondary>
+              Privacy map
+            </LinkButton>
+            <LinkButton href="/#install" secondary>
+              Install section
+            </LinkButton>
           </div>
         </div>
       </section>

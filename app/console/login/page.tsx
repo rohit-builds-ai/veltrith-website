@@ -69,22 +69,7 @@ export default function LoginPage() {
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-center gap-3">
             <span data-login-brand-logo className="relative block size-10 shrink-0">
-              <Image
-                src="/icon-light.svg"
-                alt=""
-                width={40}
-                height={40}
-                priority
-                className="dark:hidden"
-              />
-              <Image
-                src="/icon-dark.svg"
-                alt=""
-                width={40}
-                height={40}
-                priority
-                className="hidden dark:block"
-              />
+              <Image src="/icon.svg" alt="" width={40} height={40} priority />
             </span>
             <span>
               <span data-login-brand-name className="retro-title block text-lg">Veltrith Console</span>

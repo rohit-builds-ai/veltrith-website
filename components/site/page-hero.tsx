@@ -4,12 +4,11 @@ import { ArrowRight } from "lucide-react";
 import SplitText from "@/components/SplitText";
 
 export function PageHero({
-  eyebrow,
   title,
   description,
   children
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   description: string;
   children?: ReactNode;
@@ -17,8 +16,7 @@ export function PageHero({
   return (
     <section className="marketing-page-hero">
       <div className="site-shell">
-        <p className="marketing-page-kicker">{eyebrow}</p>
-        <h1 className="marketing-page-title mt-6">
+        <h1 className="marketing-page-title break-words">
           <SplitText
             tag="span"
             text={title}
@@ -29,7 +27,7 @@ export function PageHero({
             staggerFrom="start"
           />
         </h1>
-        <p className="marketing-page-lede">{description}</p>
+        <p className="marketing-page-lede break-words">{description}</p>
         {children ? <div className="marketing-page-actions">{children}</div> : null}
       </div>
     </section>
@@ -59,12 +57,12 @@ export function FaqList({
   items: { question: string; answer: string }[];
 }) {
   return (
-    <div className="divide-y divide-border border-y border-border">
+    <div className="divide-y divide-[var(--hero-line)] border-y border-[var(--hero-line)]">
       {items.map((item) => (
         <details key={item.question} className="group py-5">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold [&::-webkit-details-marker]:hidden">
             {item.question}
-            <span aria-hidden="true" className="text-primary group-open:rotate-45">
+            <span aria-hidden="true" className="text-[var(--hero-a1)] group-open:rotate-45">
               +
             </span>
           </summary>

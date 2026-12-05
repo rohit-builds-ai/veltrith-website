@@ -20,7 +20,7 @@ import {
   Users,
 } from "lucide-react";
 import type { ReactNode } from "react";
-import { BrandMark } from "@/components/site/brand-mark";
+import { Logo } from "@/components/site/logo";
 
 type LaptopFrameProps = {
   url: string;
@@ -49,8 +49,8 @@ export function LaptopFrame({ url, children }: LaptopFrameProps) {
 }
 
 export function VeltrithPopup({
-  title = "Signal detected",
-  quote = "A specific question, not a broadcast. Worth a thoughtful reply.",
+  title = "Draft ready",
+  quote = "A short reply based on the visible post. Review it before sending.",
   active = "Comment",
 }: {
   title?: string;
@@ -61,10 +61,10 @@ export function VeltrithPopup({
     <div className="feed-popup-layer" aria-hidden="true" data-feed-popup="true">
       <div className="veltrith-popup">
         <div className="vp-head">
-          <span className="vp-logo"><BrandMark title="Veltrith" /></span>
+          <span className="vp-logo"><Logo variant="mark" fixed size={22} /></span>
           <span className="vp-name">Veltrith</span>
         </div>
-        <p className="vp-kicker">Reading the room</p>
+        <p className="vp-kicker">Post context</p>
         <p className="vp-title">{title}</p>
         <div className="vp-quote">{quote}</div>
         <div className="vp-choices">
@@ -229,8 +229,8 @@ export function LinkedInFeed() {
             <div className="li-panel-muted">+ Follow design systems</div>
           </div>
           <div className="li-panel li-card-pad">
-            <div className="li-panel-strong">Today&apos;s pulse</div>
-            <div className="li-panel-muted">Intentional engagement</div>
+            <div className="li-panel-strong">Suggested follows</div>
+            <div className="li-panel-muted">Product and design teams</div>
             <div className="li-card-line" />
             <div className="li-card-line" />
             <div className="li-card-line" />

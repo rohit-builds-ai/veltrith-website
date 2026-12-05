@@ -11,19 +11,18 @@ export const extensionInstallUrl = configuredInstallUrl || "/#install";
 
 export const siteConfig = {
   name: "Veltrith",
-  tagline: "One reply. Then back to work.",
+  tagline: "Draft replies in your voice.",
   description:
-    "Open the LinkedIn or X feed you already use. Veltrith reads one post, drafts a reply in your voice, and drops it into the comment box. You edit it and press send.",
+    "Veltrith reads visible posts on LinkedIn, X and Facebook in Chrome, sends the post text to a hosted model through your local helper, and stages a reply for review or auto-posting when enabled.",
   applicationCategory: "ProductivityApplication",
   operatingSystem: "Chrome extension",
   palette: {
-    ink: "#17151A",
-    paper: "#F4F1EC",
-    light: "#F4F1EC",
-    violet: "#6D5EFC",
-    cyan: "#12A4B6",
-    mint: "#2DD4BF",
-    ember: "#F2A65A"
+    ink: "#15110F",
+    paper: "#F6F3EE",
+    light: "#F6F3EE",
+    dark: "#14110F",
+    accent: "#B5472B",
+    accentSoft: "#E07B5F"
   }
 } as const;
 
@@ -52,11 +51,12 @@ export const structuredData = {
   description: siteConfig.description,
   url: siteUrl.toString(),
   featureList: [
-    "Reads the visible LinkedIn or X post in front of you",
-    "Drafts one reply in your voice and inserts it into the comment box",
-    "You edit the reply and press send yourself",
-    "Review mode and personal limits keep each run bounded",
-    "No feed archive, message scrape, or stored comment drafts"
+    "Reads visible posts on LinkedIn, X and Facebook in Chrome",
+    "Sends post text to a hosted model through a local helper",
+    "Stages a reply in the platform editor for review",
+    "Can auto-post comments and likes when enabled",
+    "Stores profile details locally and in the configured dashboard",
+    "Never reads messages or DMs"
   ]
 };
 
